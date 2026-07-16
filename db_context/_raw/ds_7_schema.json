@@ -1,0 +1,3278 @@
+{
+ "id": 7,
+ "name": "Expense-Slave-DB",
+ "schema": [
+  {
+   "table": "ach_beneficial_owner",
+   "columns": [
+    "ach_company_id",
+    "certified",
+    "created_at",
+    "dwolla_beneficial_owner_id",
+    "exists",
+    "id",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "ach_company",
+   "columns": [
+    "ach_config_id",
+    "admin_id",
+    "business_legal_name",
+    "business_type",
+    "client_id",
+    "created_at",
+    "dwolla_customer_id",
+    "id",
+    "initial_verified_at",
+    "last_verified_at",
+    "retried",
+    "retried_at",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "ach_company_config",
+   "columns": [
+    "app_key",
+    "app_secret",
+    "id",
+    "is_active"
+   ]
+  },
+  {
+   "table": "ach_document",
+   "columns": [
+    "ach_company_id",
+    "created_at",
+    "document_type",
+    "dwolla_document_id",
+    "failure_reason",
+    "id",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "ach_employee_bank_acc",
+   "columns": [
+    "active",
+    "bank_acc_type",
+    "bank_alias_name",
+    "bank_name",
+    "client_id",
+    "created_at",
+    "customer_id",
+    "funding_source_id",
+    "funding_source_type",
+    "id",
+    "microdeposits_attempts",
+    "status",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "ach_funding_source",
+   "columns": [
+    "active",
+    "bank_acc_type",
+    "bank_alias_name",
+    "bank_name",
+    "client_id",
+    "created_at",
+    "funding_source_id",
+    "funding_source_type",
+    "id",
+    "microdeposits_attempts",
+    "status",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "ach_logger",
+   "columns": [
+    "created_at",
+    "endpoint",
+    "headers",
+    "id",
+    "payload",
+    "request_id",
+    "response",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "ach_mass_payments",
+   "columns": [
+    "ach_company_id",
+    "admin_id",
+    "amount",
+    "client_id",
+    "created_at",
+    "dwolla_mass_payments_id",
+    "id",
+    "idempotency_key",
+    "items_processed",
+    "source_funding_source_id",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "ach_payouts",
+   "columns": [
+    "ach_company_id",
+    "ach_mass_payments_id",
+    "admin_id",
+    "amount",
+    "created_at",
+    "destination_funding_source_id",
+    "dwolla_transfer_id",
+    "id",
+    "idempotency_key",
+    "individual_ach_id",
+    "report_id",
+    "source_funding_source_id",
+    "status",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "ach_status_master",
+   "columns": [
+    "id",
+    "status"
+   ]
+  },
+  {
+   "table": "ach_transfer_error_log",
+   "columns": [
+    "failed_date",
+    "id",
+    "message",
+    "processed_date",
+    "report_id"
+   ]
+  },
+  {
+   "table": "ach_webhook_event_log",
+   "columns": [
+    "created_at",
+    "error_message",
+    "event_id",
+    "id",
+    "resource_id",
+    "status",
+    "timestamp",
+    "topic",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "active_logins",
+   "columns": [
+    "apps_connected",
+    "created_at",
+    "device",
+    "fcm_token",
+    "force_logout_status",
+    "id",
+    "status",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "active_users_log",
+   "columns": [
+    "billing_module_id",
+    "client_id",
+    "created_at",
+    "id",
+    "module",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "admin_unified_transaction_view",
+   "columns": [
+    "card_last4",
+    "card_program",
+    "category_name",
+    "client_id",
+    "currency",
+    "department",
+    "entity",
+    "expense_comments",
+    "expense_status",
+    "expense_uid",
+    "merchant_name",
+    "out_of_policy",
+    "push_status",
+    "receipt_names",
+    "receipt_paths",
+    "report_status_name",
+    "report_uid",
+    "submitted_date",
+    "transaction_amount",
+    "transaction_date",
+    "transaction_id",
+    "transaction_status",
+    "transaction_vendor_name",
+    "trip_id",
+    "user_id",
+    "user_name"
+   ]
+  },
+  {
+   "table": "advance_mapping",
+   "columns": [
+    "advance_id",
+    "applied_amount",
+    "created_at",
+    "id",
+    "report_id",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "advance_running",
+   "columns": [
+    "advance_id",
+    "approved_amount",
+    "balance_amount",
+    "created_at",
+    "id",
+    "status",
+    "updated_at",
+    "user_id",
+    "version"
+   ]
+  },
+  {
+   "table": "alembic_version",
+   "columns": [
+    "version_num"
+   ]
+  },
+  {
+   "table": "api_logger",
+   "columns": [
+    "created_at",
+    "endpoint",
+    "headers",
+    "id",
+    "payload",
+    "request_id",
+    "response",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "approval_log",
+   "columns": [
+    "amount",
+    "approval_status",
+    "approver_id",
+    "behalf_user",
+    "comments",
+    "created_at",
+    "id",
+    "report_id",
+    "updated_at",
+    "user"
+   ]
+  },
+  {
+   "table": "approval_queue",
+   "columns": [
+    "approver_id",
+    "behalf_user",
+    "created_at",
+    "id",
+    "mail_sent",
+    "order",
+    "report_id",
+    "state",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "approval_rules",
+   "columns": [
+    "approvers_master_id",
+    "attributes",
+    "attributes_value",
+    "business_unit",
+    "category",
+    "client_id",
+    "created_at",
+    "days_range",
+    "department",
+    "description",
+    "entity",
+    "id",
+    "level",
+    "maximum",
+    "minimum",
+    "module",
+    "order",
+    "receipt_mandatory",
+    "rule_type",
+    "sequence",
+    "status",
+    "uid",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "approvers_master",
+   "columns": [
+    "client_id",
+    "created_at",
+    "id",
+    "status",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "attribute_types",
+   "columns": [
+    "created_at",
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "attribute_validations",
+   "columns": [
+    "id",
+    "type"
+   ]
+  },
+  {
+   "table": "attributes",
+   "columns": [
+    "created_at",
+    "default_attributes",
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "auto_report_count",
+   "columns": [
+    "client_id",
+    "created_at",
+    "id",
+    "report_count",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "business_unit",
+   "columns": [
+    "bu_code",
+    "bu_name",
+    "client_id",
+    "created_at",
+    "id",
+    "mapper_id",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "calculated_attribute_values",
+   "columns": [
+    "ccam_id",
+    "created_at",
+    "expense_id",
+    "id",
+    "value"
+   ]
+  },
+  {
+   "table": "calculated_attributes_functions",
+   "columns": [
+    "ccam_id",
+    "created_at",
+    "dist_in_m",
+    "function",
+    "id",
+    "per_diem",
+    "status"
+   ]
+  },
+  {
+   "table": "calculating_functions",
+   "columns": [
+    "allowed_params",
+    "created_at",
+    "description",
+    "example",
+    "id",
+    "name",
+    "status"
+   ]
+  },
+  {
+   "table": "cards",
+   "columns": [
+    "access_id",
+    "account_id",
+    "card_last4",
+    "card_name",
+    "card_program",
+    "card_type",
+    "client_id",
+    "created_at",
+    "id",
+    "is_active",
+    "updated_at",
+    "user_id",
+    "vendor_name"
+   ]
+  },
+  {
+   "table": "category",
+   "columns": [
+    "created_at",
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "category_alias",
+   "columns": [
+    "category_id",
+    "client_id",
+    "created_at",
+    "id",
+    "module",
+    "name",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "category_tags",
+   "columns": [
+    "created_at",
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "category_ttr_name",
+   "columns": [
+    "category_id",
+    "category_name",
+    "client_id",
+    "created_at",
+    "id",
+    "status",
+    "ttr_options",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "cc_txn_mapper",
+   "columns": [
+    "created_at",
+    "exp_id",
+    "id",
+    "name",
+    "status",
+    "txn_id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "client_approval_rules_import_config",
+   "columns": [
+    "client_id",
+    "created_at",
+    "custom_parsing_method_name",
+    "email_config",
+    "id",
+    "request",
+    "status"
+   ]
+  },
+  {
+   "table": "client_category_attributes_mapping",
+   "columns": [
+    "attr_order",
+    "attribute_id",
+    "attribute_type_id",
+    "calc_attr",
+    "category_id",
+    "client_id",
+    "created_at",
+    "custom_values",
+    "default_val",
+    "deleted",
+    "editable",
+    "enabled",
+    "field_mapper",
+    "ghost",
+    "gl_code_id",
+    "global_values",
+    "id",
+    "is_static_attribute",
+    "mileage",
+    "module",
+    "ocr_mapper",
+    "receipt_mandatory",
+    "reimbursable_attr",
+    "report_attribute_names",
+    "report_sections_id",
+    "required",
+    "restrict_admin_attr_edit",
+    "tag_id",
+    "updated_at",
+    "validations_type",
+    "validations_value"
+   ]
+  },
+  {
+   "table": "client_category_mcc_mapping",
+   "columns": [
+    "amount",
+    "category_id",
+    "client_id",
+    "created_at",
+    "description",
+    "id",
+    "is_active",
+    "is_default",
+    "merchant_name",
+    "range_end",
+    "range_start",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "client_config",
+   "columns": [
+    "ach_enabled",
+    "ach_requested",
+    "ai_expense_assistant_enabled",
+    "allow_non_reimbursable",
+    "analytics_download_queue_limit",
+    "approve_comment_mandatory",
+    "calc_attr",
+    "card_expense_integration_config",
+    "card_recon_enabled",
+    "categories",
+    "cc_payment_mode",
+    "chat_enable",
+    "client_id",
+    "created_at",
+    "custom_report_cc",
+    "custom_report_to",
+    "download_rp_button_txt",
+    "email_receipt_processing_enabled",
+    "expense_only",
+    "hide_add_card",
+    "hide_refresh_txn",
+    "hide_remove_card",
+    "hrms_integration_enabled",
+    "id",
+    "is_auto_categorization_enabled",
+    "is_auto_expense_creation_enabled",
+    "is_auto_report_creation_enabled",
+    "is_auto_report_submission_enabled",
+    "is_automation_enabled",
+    "itilite_ocs_admin",
+    "mileage_distance_unit",
+    "nudge_config",
+    "partial_approval",
+    "payout_download_max_limit",
+    "payout_download_queue",
+    "payout_download_queue_limit",
+    "per_diem_enabled",
+    "personal_email_receipt_forwarding_enabled",
+    "process_download_type",
+    "push_notification",
+    "show_card_non_reimbursable",
+    "show_payment_details_popup",
+    "sso_constraint",
+    "subscription_required",
+    "tne_integration_config",
+    "tne_reimbursement",
+    "trial_period",
+    "tutorial_url",
+    "uid_mapper",
+    "user_upload_template",
+    "web_tutorial_url"
+   ]
+  },
+  {
+   "table": "client_custom_category_values",
+   "columns": [
+    "attribute_id",
+    "client_id",
+    "id",
+    "value"
+   ]
+  },
+  {
+   "table": "client_custom_integration",
+   "columns": [
+    "client_id",
+    "created_at",
+    "id",
+    "integration_type_id",
+    "request_structure",
+    "response_structure",
+    "status",
+    "validation_params"
+   ]
+  },
+  {
+   "table": "client_custom_report",
+   "columns": [
+    "client_id",
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "query",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "client_ftp_credentials",
+   "columns": [
+    "action_type",
+    "auto_run",
+    "client_id",
+    "created_at",
+    "custom_function",
+    "endpoint",
+    "filename",
+    "ftp_type",
+    "id",
+    "interval",
+    "interval_type",
+    "last_run",
+    "path",
+    "port",
+    "pwd",
+    "status",
+    "uname",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "client_ftp_format",
+   "columns": [
+    "client_ftp_id",
+    "client_id",
+    "created_at",
+    "id",
+    "oneline_report",
+    "status",
+    "template",
+    "template_for",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "client_integration_logger",
+   "columns": [
+    "end_point",
+    "id",
+    "integration_id",
+    "request_data",
+    "request_time",
+    "response_data",
+    "response_time",
+    "user_id"
+   ]
+  },
+  {
+   "table": "client_integration_type_master",
+   "columns": [
+    "id",
+    "type"
+   ]
+  },
+  {
+   "table": "client_mobile_config",
+   "columns": [
+    "android_app_version",
+    "client_id",
+    "config_name",
+    "created_datetime",
+    "id",
+    "ios_app_version",
+    "updated_datetime"
+   ]
+  },
+  {
+   "table": "client_reverse_integration",
+   "columns": [
+    "client_id",
+    "created_at",
+    "email_config",
+    "id",
+    "integration_type_id",
+    "last_run",
+    "method",
+    "request",
+    "status"
+   ]
+  },
+  {
+   "table": "client_sso_mapping",
+   "columns": [
+    "client_id",
+    "id",
+    "sso_enabled",
+    "sso_id",
+    "stamp_created",
+    "stamp_updated"
+   ]
+  },
+  {
+   "table": "client_travel_types",
+   "columns": [
+    "client_id",
+    "created_at",
+    "created_by",
+    "id",
+    "name",
+    "status",
+    "updated_at",
+    "updated_by"
+   ]
+  },
+  {
+   "table": "codat_client_config",
+   "columns": [
+    "accounting_service",
+    "client_id",
+    "codat_company_id",
+    "codat_company_link",
+    "created_at",
+    "created_by",
+    "error_mails_to",
+    "expense_format_config",
+    "id",
+    "is_authenticated",
+    "is_configured",
+    "pushing_report_as",
+    "status",
+    "travel_format_config",
+    "updated_at",
+    "updated_by"
+   ]
+  },
+  {
+   "table": "codat_data_logger",
+   "columns": [
+    "client_id",
+    "codat_client_id",
+    "codat_push_key",
+    "created_at",
+    "id",
+    "invoice_request",
+    "invoice_response",
+    "message",
+    "pushing_report_as",
+    "report_id",
+    "run_id",
+    "status",
+    "updated_at",
+    "verify_response"
+   ]
+  },
+  {
+   "table": "codat_process_queue",
+   "columns": [
+    "client_id",
+    "created_at",
+    "id",
+    "quequed_date",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "company",
+   "columns": [
+    "ach_applicable",
+    "approval_reminder_cc",
+    "approval_reminder_day",
+    "bcc_emails",
+    "cc_emails",
+    "company_name",
+    "company_status",
+    "contact_email",
+    "contact_phone",
+    "created_at",
+    "currency",
+    "hrms_cc_email",
+    "hrms_to_email",
+    "id",
+    "il_client_id",
+    "is_active",
+    "logo",
+    "ocr_enabled",
+    "supported_currency",
+    "timezone",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "company_configs",
+   "columns": [
+    "id",
+    "priority",
+    "status",
+    "table_attrs",
+    "table_name",
+    "type"
+   ]
+  },
+  {
+   "table": "company_redash",
+   "columns": [
+    "client_id",
+    "company_id",
+    "created_at",
+    "id",
+    "report_name",
+    "status",
+    "type",
+    "updated_at",
+    "url"
+   ]
+  },
+  {
+   "table": "company_status",
+   "columns": [
+    "id",
+    "status_name"
+   ]
+  },
+  {
+   "table": "company_storage_master",
+   "columns": [
+    "access_key",
+    "access_secret",
+    "bucket_name",
+    "bucket_url",
+    "client_id",
+    "created_at",
+    "id",
+    "status",
+    "updated_at",
+    "version"
+   ]
+  },
+  {
+   "table": "contact_address_association",
+   "columns": [
+    "address_id",
+    "contact_id"
+   ]
+  },
+  {
+   "table": "contact_email_association",
+   "columns": [
+    "contact_id",
+    "email_id"
+   ]
+  },
+  {
+   "table": "contact_phone_association",
+   "columns": [
+    "contact_id",
+    "phone_id"
+   ]
+  },
+  {
+   "table": "contact_user_association",
+   "columns": [
+    "contact_id",
+    "user_id"
+   ]
+  },
+  {
+   "table": "currency_conversion",
+   "columns": [
+    "conversion_date",
+    "currency_code",
+    "currency_rate",
+    "enable",
+    "id",
+    "stamp_createdd"
+   ]
+  },
+  {
+   "table": "custom_headers",
+   "columns": [
+    "client_id",
+    "col_no",
+    "created_at",
+    "custom_header",
+    "custom_header_key",
+    "id",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "custom_report_request",
+   "columns": [
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "status",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "custom_template_change_logger",
+   "columns": [
+    "created_at",
+    "id",
+    "new_value",
+    "old_value",
+    "parameter",
+    "template_id",
+    "user_id"
+   ]
+  },
+  {
+   "table": "custom_template_config",
+   "columns": [
+    "client_id",
+    "created_at",
+    "created_by",
+    "currency_decimal_places",
+    "custom_function_name",
+    "date_format",
+    "description",
+    "id",
+    "is_restricted",
+    "status",
+    "template",
+    "template_level",
+    "template_name",
+    "updated_at",
+    "updated_by"
+   ]
+  },
+  {
+   "table": "deep_linking",
+   "columns": [
+    "id",
+    "link",
+    "type"
+   ]
+  },
+  {
+   "table": "departments",
+   "columns": [
+    "client_id",
+    "created_at",
+    "department",
+    "id",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "download_config",
+   "columns": [
+    "client_id",
+    "columns",
+    "created_at",
+    "file_type",
+    "id",
+    "oneline_report",
+    "reciepts_in_pdf",
+    "report_status",
+    "self_in_reimb_amt",
+    "status",
+    "template",
+    "template_for",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "download_request_queue",
+   "columns": [
+    "action",
+    "created_at",
+    "custom_template_id",
+    "email",
+    "file_ids",
+    "file_type",
+    "id",
+    "status",
+    "user_id"
+   ]
+  },
+  {
+   "table": "email_receipt_logs",
+   "columns": [
+    "attachment_count",
+    "attachment_types",
+    "client_id",
+    "created_at",
+    "email_from",
+    "email_received_at",
+    "email_subject",
+    "error_message",
+    "expense_ids",
+    "failed_attachment_count",
+    "id",
+    "invalid_attachment_count",
+    "notification_sent",
+    "notification_sent_at",
+    "notification_type",
+    "s3_key",
+    "status",
+    "successful_attachment_count",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "employee_details",
+   "columns": [
+    "base_location",
+    "created_at",
+    "date_of_birth",
+    "default_currency",
+    "designation",
+    "employee_id",
+    "gender",
+    "head_of_department_id",
+    "id",
+    "manager_id",
+    "skip_manager_id",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "entity",
+   "columns": [
+    "client_id",
+    "created_at",
+    "entity_type",
+    "id",
+    "name",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "erp_client_subsidiary",
+   "columns": [
+    "client_id",
+    "created_at",
+    "entity_id",
+    "id",
+    "subsidiary_id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "expense",
+   "columns": [
+    "amount",
+    "attendees",
+    "comments",
+    "created_at",
+    "currency",
+    "currency_value",
+    "filed_amount",
+    "id",
+    "is_advance",
+    "is_currency_edited",
+    "is_incomplete",
+    "is_per_diem",
+    "is_web",
+    "merchant",
+    "mileage",
+    "module",
+    "outside_policy",
+    "reimbursement",
+    "report_id",
+    "source",
+    "spent_at",
+    "status_id",
+    "txn_id",
+    "uid",
+    "uncategorized",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "expense_category_mapping",
+   "columns": [
+    "ccam_id",
+    "created_at",
+    "expense_id",
+    "id",
+    "value"
+   ]
+  },
+  {
+   "table": "expense_client_details",
+   "columns": [
+    "# of users added",
+    "Client ID",
+    "Client Name",
+    "Company Status",
+    "created_at",
+    "Default Currency",
+    "is_active",
+    "Region",
+    "Travel (yes / no)",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "expense_expense_level_data",
+   "columns": [
+    "Client ID",
+    "Expense Amount",
+    "Expense Category",
+    "Expense Created At",
+    "Expense Currency",
+    "Expense Last Updated At",
+    "Expense Merchant",
+    "Expense Occured At",
+    "Expense Status",
+    "Expense Status ID",
+    "Expense Unique ID",
+    "First Name",
+    "Is Expense Incured Outside Policy",
+    "Last Name",
+    "Mileage",
+    "Name",
+    "Name Of The Report",
+    "Number Of Attendees During Expense",
+    "Reimbursement",
+    "Report Created At",
+    "Report Last Updated At",
+    "Report Status",
+    "Report Unique ID",
+    "Report Update Requested By Approver",
+    "Status Of Report",
+    "Uer Email",
+    "User Business Unit ID",
+    "User Company Currency",
+    "User Company Name",
+    "User Company Timezone",
+    "User Contact Number",
+    "User Department ID",
+    "User Department Name",
+    "User Entity ID",
+    "User Last Modified",
+    "User Level ID",
+    "User On-Boarded At",
+    "User Status"
+   ]
+  },
+  {
+   "table": "expense_logger",
+   "columns": [
+    "created_at",
+    "expense_id",
+    "id",
+    "payload",
+    "response",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "expense_policy_violation_details",
+   "columns": [
+    "Company",
+    "Department",
+    "Expense ID",
+    "Name",
+    "Out of Policy Expense Filed At",
+    "Out of Policy Expense Last Updated At",
+    "Out Of Policy Expense Removed",
+    "Violated Policy ID"
+   ]
+  },
+  {
+   "table": "expense_reimbursement_details",
+   "columns": [
+    "Company Currency",
+    "Company ID",
+    "Company Name",
+    "Company Timezone",
+    "Name",
+    "Reimbursements Amount",
+    "Reimbursements Date",
+    "Report Created At",
+    "Report ID",
+    "Report Name",
+    "Report Status",
+    "Report Status ID",
+    "Report Updated At",
+    "User Department Name",
+    "User Email Address",
+    "User First Name",
+    "User Last Name",
+    "User Phone Number"
+   ]
+  },
+  {
+   "table": "expense_status",
+   "columns": [
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "expense_summary",
+   "columns": [
+    "created_at",
+    "expense_id",
+    "id",
+    "summary",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "expense_tat_report",
+   "columns": [
+    "created_at",
+    "expense_id",
+    "id",
+    "status_id",
+    "user_id"
+   ]
+  },
+  {
+   "table": "export_history",
+   "columns": [
+    "created_at",
+    "download_request_queue_id",
+    "download_url",
+    "file_name",
+    "id",
+    "no_of_line_items",
+    "status",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "flat_expense",
+   "columns": [
+    "amount",
+    "attendees",
+    "comments",
+    "created_at",
+    "currency",
+    "currency_value",
+    "filed_amount",
+    "id",
+    "is_advance",
+    "is_currency_edited",
+    "is_incomplete",
+    "is_per_diem",
+    "is_web",
+    "merchant",
+    "mileage",
+    "module",
+    "outside_policy",
+    "reimbursement",
+    "report_id",
+    "spent_at",
+    "status_id",
+    "txn_id",
+    "uid",
+    "uncategorized",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "fraud_detection_config",
+   "columns": [
+    "client_id",
+    "id",
+    "interval",
+    "last_run_time",
+    "status"
+   ]
+  },
+  {
+   "table": "fraud_exception_logger",
+   "columns": [
+    "comments",
+    "created_at",
+    "fraud_expense_id",
+    "id",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "fraud_logger",
+   "columns": [
+    "admin_comments",
+    "created_at",
+    "expense_id",
+    "fraud_expense_id",
+    "fraud_type",
+    "id",
+    "matched_params",
+    "status",
+    "updated_at",
+    "user_comments"
+   ]
+  },
+  {
+   "table": "gl_codes",
+   "columns": [
+    "category_id",
+    "client_id",
+    "created_at",
+    "gl_code",
+    "id",
+    "status"
+   ]
+  },
+  {
+   "table": "integrated_app_client_credentials",
+   "columns": [
+    "app_id",
+    "client_id",
+    "connection_state",
+    "created_at",
+    "credential_data",
+    "credential_type",
+    "entity_id",
+    "id",
+    "last_connected_at",
+    "last_disconnected_at",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "integrated_app_clients",
+   "columns": [
+    "app_id",
+    "client_id",
+    "created_at",
+    "entity_id",
+    "id",
+    "is_active",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "integrated_app_resource_id_mapping",
+   "columns": [
+    "additional_info",
+    "created_at",
+    "erp_client_subsidiary_id",
+    "erp_resource_id",
+    "erp_resource_type",
+    "id",
+    "push_status",
+    "resource_id",
+    "resource_type",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "integrated_app_resource_push_log",
+   "columns": [
+    "created_at",
+    "erp_client_subsidiary_id",
+    "error_message",
+    "id",
+    "job_run_id",
+    "push_status",
+    "pushed_at",
+    "resource_id",
+    "resource_type",
+    "retry_count",
+    "synced_resource_object",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "integrated_apps",
+   "columns": [
+    "auth_details",
+    "created_at",
+    "description",
+    "id",
+    "is_available",
+    "logo",
+    "name",
+    "parent_id",
+    "provider",
+    "type",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "integration_logger",
+   "columns": [
+    "client_id",
+    "created_at",
+    "data",
+    "desc",
+    "id",
+    "integration_type_id",
+    "new_value",
+    "old_value",
+    "process_id",
+    "status",
+    "update_key",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "item_references",
+   "columns": [
+    "category_id",
+    "client_id",
+    "created_at",
+    "id",
+    "item_reference_code",
+    "status"
+   ]
+  },
+  {
+   "table": "itilite_billing.alembic_version",
+   "columns": [
+    "version_num"
+   ]
+  },
+  {
+   "table": "itilite_billing.api_logger",
+   "columns": [
+    "client_id",
+    "created_at",
+    "endpoint",
+    "headers",
+    "id",
+    "method",
+    "payload",
+    "request_type",
+    "response",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.api_logger_2026_07_08_auto",
+   "columns": [
+    "client_id",
+    "created_at",
+    "endpoint",
+    "headers",
+    "id",
+    "method",
+    "payload",
+    "request_type",
+    "response",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.api_logger_2026_07_09_auto",
+   "columns": [
+    "client_id",
+    "created_at",
+    "endpoint",
+    "headers",
+    "id",
+    "method",
+    "payload",
+    "request_type",
+    "response",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.api_logger_2026_07_10_auto",
+   "columns": [
+    "client_id",
+    "created_at",
+    "endpoint",
+    "headers",
+    "id",
+    "method",
+    "payload",
+    "request_type",
+    "response",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.auto_renewal_logger",
+   "columns": [
+    "client_id",
+    "client_user_data",
+    "created_at",
+    "error",
+    "error_details",
+    "id",
+    "invoice_id",
+    "payment_request",
+    "payment_response",
+    "pdf_generated",
+    "previous_base_users_count",
+    "previous_plan_id",
+    "previous_plan_total_amount",
+    "renewed_base_users_count",
+    "renewed_plan_id",
+    "renewed_plan_total_amount",
+    "subscription_type",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.autobill_logger",
+   "columns": [
+    "active_user_request",
+    "active_user_response",
+    "client_id",
+    "client_user_data",
+    "created_at",
+    "error",
+    "error_details",
+    "id",
+    "invoice_id",
+    "payment_request",
+    "payment_response",
+    "pdf_generated",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.cities",
+   "columns": [
+    "City",
+    "CityId",
+    "Code",
+    "CountryID",
+    "DmaId",
+    "Latitude",
+    "Longitude",
+    "RegionID",
+    "TimeZone"
+   ]
+  },
+  {
+   "table": "itilite_billing.client_billing_address",
+   "columns": [
+    "address",
+    "city",
+    "company_name",
+    "country",
+    "created_at",
+    "currency",
+    "gst",
+    "id",
+    "state",
+    "updated_at",
+    "zipcode"
+   ]
+  },
+  {
+   "table": "itilite_billing.client_deal_code",
+   "columns": [
+    "created_at",
+    "expense_client_id",
+    "id",
+    "referral_code",
+    "status"
+   ]
+  },
+  {
+   "table": "itilite_billing.client_invoice",
+   "columns": [
+    "amount",
+    "bill_date",
+    "billing_period_from",
+    "billing_period_to",
+    "client_id",
+    "committed_users_per_amount",
+    "committed_users_total_amount",
+    "created_at",
+    "created_by",
+    "due_date",
+    "id",
+    "invoice_download",
+    "invoice_download_link",
+    "invoice_generated_by",
+    "invoice_id",
+    "invoice_status",
+    "invoice_type",
+    "is_active",
+    "is_invoice_global",
+    "last_bill_date",
+    "months_billed",
+    "next_bill_date",
+    "no_active_users",
+    "overage_users",
+    "overage_users_per_amount",
+    "overage_users_total_amount",
+    "payment_failure_msg",
+    "payment_order_id",
+    "pg_charges",
+    "show_invoice",
+    "tax_amount",
+    "tax_percentage",
+    "tax_reference_no",
+    "total_amount",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.client_invoice_history",
+   "columns": [
+    "Amount",
+    "Client Name (Expense ID)",
+    "Committed Active Users",
+    "Currency",
+    "Invoice Date",
+    "Invoice Download Link",
+    "Invoice ID",
+    "Overage Active Users",
+    "Status",
+    "Total Active Users",
+    "Type Of Invoice"
+   ]
+  },
+  {
+   "table": "itilite_billing.client_master",
+   "columns": [
+    "address_id",
+    "annual_renewal_autobill",
+    "annual_renewal_reminder",
+    "autobill_enable",
+    "card_payment",
+    "client_id",
+    "client_name",
+    "created_at",
+    "currency",
+    "demo",
+    "expense_application_ref_client_id",
+    "id",
+    "itilite_address_choice",
+    "killbill_account_id",
+    "onboard_date",
+    "payment_cc",
+    "tax_applicable",
+    "tax_percentage",
+    "tax_reference_no",
+    "tax_type",
+    "travel_application_ref_client_id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.client_payment_transactions",
+   "columns": [
+    "amount",
+    "billing_period_from",
+    "billing_period_to",
+    "client_id",
+    "created_at",
+    "id",
+    "invoice_id",
+    "is_active",
+    "payment_failure_msg",
+    "payment_initiated_by",
+    "payment_initiation_date",
+    "payment_transaction_id",
+    "payment_type",
+    "prs_ref_code",
+    "status",
+    "updated_at",
+    "user_count"
+   ]
+  },
+  {
+   "table": "itilite_billing.client_plan_details_tracker",
+   "columns": [
+    "base_user_count",
+    "client_id",
+    "company_name",
+    "created_at",
+    "currency",
+    "id",
+    "plan_details",
+    "subscription_end_date",
+    "subscription_start_date",
+    "subscription_type",
+    "subscripton_plan_id",
+    "tax",
+    "total_amount",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.client_subscription_plan",
+   "columns": [
+    "client_id",
+    "company_name",
+    "created_at",
+    "currency",
+    "id",
+    "itilite_admin_subscription",
+    "no_of_base_users",
+    "plan_details",
+    "status",
+    "subscription_start_date",
+    "subscription_status",
+    "subscription_type",
+    "subscripton_plan_id",
+    "tax",
+    "total_amount",
+    "upcoming_plan_id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.client_subscription_tracker",
+   "columns": [
+    "client_id",
+    "company_name",
+    "created_at",
+    "currency",
+    "itilite_admin_subscription",
+    "status",
+    "subscription_start_date",
+    "subscription_status",
+    "subscription_type",
+    "subscripton_plan_id",
+    "tax",
+    "total_amount",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.client_user_data",
+   "columns": [
+    "action",
+    "card_status",
+    "created_at",
+    "expense_client_id",
+    "id",
+    "updated_at",
+    "user_id",
+    "user_name"
+   ]
+  },
+  {
+   "table": "itilite_billing.country",
+   "columns": [
+    "capital",
+    "comment",
+    "country",
+    "countryid",
+    "currency",
+    "currencycode",
+    "fips104",
+    "internet",
+    "iso2",
+    "iso3",
+    "ison",
+    "mapreference",
+    "nationalityplural",
+    "nationalitysingular",
+    "population",
+    "title"
+   ]
+  },
+  {
+   "table": "itilite_billing.invoice_generated_type",
+   "columns": [
+    "created_at",
+    "id",
+    "invoice_api_type",
+    "itilite_address_choice",
+    "transaction_api_type",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.itilite_addresses",
+   "columns": [
+    "address",
+    "city",
+    "company_name",
+    "country",
+    "created_at",
+    "currency",
+    "gst1",
+    "gst2",
+    "id",
+    "state",
+    "updated_at",
+    "zipcode"
+   ]
+  },
+  {
+   "table": "itilite_billing.payment_route_request_response",
+   "columns": [
+    "client_master_client_id",
+    "created_at",
+    "header",
+    "id",
+    "method",
+    "request",
+    "response",
+    "updated_at",
+    "url",
+    "user_name"
+   ]
+  },
+  {
+   "table": "itilite_billing.payment_webhooks",
+   "columns": [
+    "created_at",
+    "id",
+    "order_id",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.payment_webhooks_logs",
+   "columns": [
+    "created_at",
+    "id",
+    "request_data",
+    "request_header",
+    "request_method",
+    "request_url",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.sent_email",
+   "columns": [
+    "created_at",
+    "email_body",
+    "email_from",
+    "email_sent_status",
+    "email_subject",
+    "email_to",
+    "id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.states",
+   "columns": [
+    "adm1code",
+    "code",
+    "countryid",
+    "region",
+    "regionid",
+    "state_gst_code"
+   ]
+  },
+  {
+   "table": "itilite_billing.subscription_plan",
+   "columns": [
+    "created_at",
+    "currency",
+    "discount",
+    "id",
+    "plan_details",
+    "referral_code",
+    "status",
+    "subscription_type",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_billing.upcoming_subscription_plan_details",
+   "columns": [
+    "base_user_count",
+    "client_id",
+    "company_name",
+    "created_at",
+    "currency",
+    "id",
+    "renewal_plan_details",
+    "renewal_subscription_type",
+    "renewal_subscripton_plan_id",
+    "subscription_start_date",
+    "tax",
+    "total_amount",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_finance.alembic_version",
+   "columns": [
+    "version_num"
+   ]
+  },
+  {
+   "table": "itilite_finance.employee",
+   "columns": [
+    "access",
+    "admin",
+    "created_at",
+    "email",
+    "first_name",
+    "id",
+    "last_name",
+    "password_hash",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_finance.finance_invoice",
+   "columns": [
+    "created_at",
+    "id",
+    "invoice_date",
+    "invoice_number",
+    "invoice_url",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_finance.finance_invoice_mapping",
+   "columns": [
+    "bbt_sl_no",
+    "created_at",
+    "id",
+    "service_fee_invoice",
+    "transaction_invoice",
+    "updated_at",
+    "vendor_invoice"
+   ]
+  },
+  {
+   "table": "itilite_finance.finance_invoice_mapping_batch",
+   "columns": [
+    "batch_id",
+    "bbt_sl_no",
+    "created_at",
+    "id",
+    "service_fee_invoice",
+    "status",
+    "transaction_invoice",
+    "updated_at",
+    "user_id",
+    "vendor_invoice"
+   ]
+  },
+  {
+   "table": "itilite_finance.finance_sheet",
+   "columns": [
+    "column_count",
+    "created_at",
+    "end_sl_no",
+    "id",
+    "reading_enable",
+    "sheet_name",
+    "start_sl_no",
+    "status",
+    "updated_at",
+    "user_id",
+    "workbook_id",
+    "workbook_name"
+   ]
+  },
+  {
+   "table": "itilite_finance.finance_sheet_column",
+   "columns": [
+    "column_datatype",
+    "column_name",
+    "created_at",
+    "id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_finance.finance_sheet_data",
+   "columns": [
+    "Agent/_Reseller",
+    "Airline",
+    "Airline_/_Hotel_Invoice_#",
+    "Airline_/_Hotel_Invoice_Date",
+    "Airline_/_Hotel_Invoice_Status",
+    "Airline_PNR",
+    "Amount_charged_to_Customer",
+    "Amount_Paid_By_Card",
+    "Amount_Paid_to_Vendor",
+    "Amount_Received_from_Client",
+    "Amount_Showed_To_Customer",
+    "Arrival_Date",
+    "Arrival_Time",
+    "Automated/_Manual_Booking",
+    "Baggage_Amount",
+    "Booking_ID",
+    "Cancellation_/_Reschedule_Charges",
+    "Card_Payment",
+    "Card_PG_Charge",
+    "Card_Service_Charge",
+    "Card_Transaction_Id",
+    "Check_In_Date",
+    "Check_Out_Date",
+    "City",
+    "Class",
+    "Class_of_Travel",
+    "Commision",
+    "Company",
+    "Company_Balance_(with_ITILITE)_after_transaction",
+    "created_at",
+    "CRS_PNR",
+    "Currency_Code",
+    "Date_of_Transaction",
+    "Date_Updated",
+    "Department",
+    "Departure_Date",
+    "Departure_Time",
+    "Discount",
+    "Emp_ID",
+    "Employee_First_Name",
+    "Employee_Last_Name",
+    "Entity",
+    "Exchange_Rate",
+    "FC_Balance_After_Transaction",
+    "FC_Net_Amount",
+    "Flight_No.",
+    "From",
+    "Gross_Amount_(Ticket_value_pre_mark-up)",
+    "Gross_Amount__(To_be_charged_to_customer)",
+    "GST",
+    "GST_on_SF",
+    "id",
+    "Index",
+    "Invoice_#",
+    "Invoice_Date",
+    "ITILITE_Balance_(with_Riya/TBO)_after_transaction",
+    "Itilite_Discount",
+    "ITILITE_Invoice_#",
+    "ITILITE_Invoice_Date",
+    "ITILITE_website_Trip_ID",
+    "Markup",
+    "Meals_Amount",
+    "Net_Amount_(Payable_to_Vendor)",
+    "Net_Service_Fee",
+    "Oneway_/_Return",
+    "Options",
+    "Paid_By_(ITILITE_/_CLIENT)",
+    "Parent_Company",
+    "Payment_Date",
+    "Payment_Mode",
+    "Payment_Ref",
+    "PG_charges",
+    "Property",
+    "Rate_per_Night",
+    "Remarks",
+    "Riya_PNR",
+    "Service_Fee",
+    "SL_NO",
+    "State_of_Departure_/_Hotel",
+    "Status",
+    "Taxes_and_Other_Charges",
+    "TDS",
+    "TDS_Due",
+    "TDS_on_SF",
+    "Test_trip",
+    "Ticket_No.",
+    "To",
+    "Total_Basic",
+    "Total_Nights",
+    "Total_Transaction_Amount",
+    "Traveler_Email-Id",
+    "Trip_Creation_Date",
+    "Type_Of_Travel",
+    "updated_at",
+    "Vendor",
+    "Vendor_code_for_customer",
+    "Vendor_Service_fee",
+    "Vendor_Tax_Amount_-_CGST",
+    "Vendor_Tax_Amount_-_IGST",
+    "Vendor_Tax_Amount_-_SGST",
+    "Vendor_Tax_Amount_-_UTGST",
+    "Vendor_Tax_Type_-_IGST-_CGST-_UTGST"
+   ]
+  },
+  {
+   "table": "job_run_state_transition",
+   "columns": [
+    "created_at",
+    "id",
+    "job_run_id",
+    "job_state_id",
+    "message",
+    "schedule_id",
+    "transition_time",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "job_schedules",
+   "columns": [
+    "app_id",
+    "created_at",
+    "cron_expression",
+    "erp_client_subsidiary_id",
+    "id",
+    "is_active",
+    "job_type",
+    "last_run_status",
+    "last_run_time",
+    "next_run_time",
+    "schedule_parameters",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "job_state_definitions",
+   "columns": [
+    "created_at",
+    "description",
+    "id",
+    "job_type",
+    "state",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "kafka_failed_messages",
+   "columns": [
+    "attempts",
+    "created_at",
+    "error_message",
+    "headers_json",
+    "id",
+    "key",
+    "offset",
+    "partition",
+    "payload_json",
+    "topic",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "knit_accounting_accounts_info",
+   "columns": [
+    "account_number",
+    "category",
+    "company_id",
+    "created_at",
+    "currency",
+    "current_balance",
+    "description",
+    "id",
+    "integration_id",
+    "name",
+    "parent_account_id",
+    "status",
+    "sync_job_id",
+    "type",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "knit_accounting_contact_info",
+   "columns": [
+    "account_number",
+    "company_id",
+    "contact_type",
+    "created_at",
+    "createdAt",
+    "currency",
+    "id",
+    "integration_id",
+    "name",
+    "status",
+    "sync_job_id",
+    "tax_number",
+    "updated_at",
+    "updatedAt",
+    "urls"
+   ]
+  },
+  {
+   "table": "knit_addresses",
+   "columns": [
+    "address_line1",
+    "address_line2",
+    "address_type",
+    "city",
+    "country",
+    "created_at",
+    "id",
+    "state",
+    "updated_at",
+    "zip_code"
+   ]
+  },
+  {
+   "table": "knit_bank_accounts",
+   "columns": [
+    "account_id",
+    "account_number",
+    "category",
+    "created_at",
+    "currency",
+    "current_balance",
+    "description",
+    "id",
+    "integration_id",
+    "linked_company_ids",
+    "name",
+    "parent_account_id",
+    "status",
+    "subsidiary_id",
+    "sync_job_id",
+    "type",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "knit_client_sync_settings",
+   "columns": [
+    "created_at",
+    "erp_client_subsidiary_id",
+    "group_type",
+    "id",
+    "is_reimbersible",
+    "liability_account",
+    "resource_report_date",
+    "resource_type",
+    "review",
+    "stage",
+    "sync_frequency",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "knit_currency_detail",
+   "columns": [
+    "created_at",
+    "currency_code",
+    "currency_id",
+    "currency_name",
+    "id",
+    "integration_id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "knit_emails",
+   "columns": [
+    "created_at",
+    "email",
+    "id",
+    "type",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "knit_erp_employee_data",
+   "columns": [
+    "created_at",
+    "emails",
+    "employee_id",
+    "employment_type",
+    "first_name",
+    "gender",
+    "id",
+    "integration_id",
+    "last_name",
+    "linked_subsidiary_ids",
+    "phones",
+    "status",
+    "subsidiary_id",
+    "sync_job_id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "knit_erp_gl_mapping",
+   "columns": [
+    "created_at",
+    "gl_id",
+    "gl_type",
+    "id",
+    "integration_id",
+    "name",
+    "status",
+    "subsidiary_id",
+    "sync_job_id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "knit_erp_subsidiaries",
+   "columns": [
+    "active",
+    "addresses",
+    "contact_details",
+    "created_at",
+    "currency",
+    "fiscal_year_start_day",
+    "fiscal_year_start_month",
+    "id",
+    "integration_id",
+    "legal_name",
+    "name",
+    "phones",
+    "subsidiary_id",
+    "tax_number",
+    "updated_at",
+    "urls"
+   ]
+  },
+  {
+   "table": "knit_phones",
+   "columns": [
+    "created_at",
+    "id",
+    "phoneNumber",
+    "type",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "knit_users",
+   "columns": [
+    "created_at",
+    "email",
+    "id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "knit_webhook_event_data",
+   "columns": [
+    "created_at",
+    "id",
+    "integration_id",
+    "is_consumed",
+    "sync_data_type",
+    "sync_job_id",
+    "sync_type",
+    "updated_at",
+    "webhook_header",
+    "webhook_response"
+   ]
+  },
+  {
+   "table": "location",
+   "columns": [
+    "address",
+    "city",
+    "country",
+    "created_at",
+    "google_place_id",
+    "id",
+    "latitude",
+    "longitude",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "mileage_configuration",
+   "columns": [
+    "client_id",
+    "created_at",
+    "created_by",
+    "distance_type",
+    "enable_time_period",
+    "id",
+    "rate_per_unit",
+    "status",
+    "travel_type_id",
+    "updated_at",
+    "updated_by",
+    "validity_from",
+    "validity_to"
+   ]
+  },
+  {
+   "table": "mileage_distance_logger",
+   "columns": [
+    "created_at",
+    "data",
+    "id",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "mobile_info",
+   "columns": [
+    "created_datetime",
+    "id",
+    "name",
+    "status",
+    "updated_datetime",
+    "value"
+   ]
+  },
+  {
+   "table": "module_type",
+   "columns": [
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "notification_log",
+   "columns": [
+    "created_at",
+    "deep_link_id",
+    "id",
+    "requests",
+    "response",
+    "status",
+    "text",
+    "title",
+    "uid",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "ocr_logger",
+   "columns": [
+    "category_id",
+    "client_id",
+    "created_at",
+    "id",
+    "image_url",
+    "response",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "partial_approval_logs",
+   "columns": [
+    "comments",
+    "comments_state",
+    "created_at",
+    "edited_amount",
+    "edited_calc_amount",
+    "edited_ex_rate",
+    "edited_filed_amount",
+    "expense_amount",
+    "expense_id",
+    "id",
+    "status",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "password",
+   "columns": [
+    "created_at",
+    "google_token",
+    "google_uid",
+    "id",
+    "login_attempts",
+    "login_block_time",
+    "password",
+    "password_answer",
+    "password_question",
+    "password_type",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "payout_config",
+   "columns": [
+    "client_id",
+    "columns",
+    "created_at",
+    "file_type",
+    "id",
+    "status",
+    "template",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "payout_upload_history",
+   "columns": [
+    "created_at",
+    "email_status",
+    "id",
+    "report_uid",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "payout_upload_record",
+   "columns": [
+    "client_id",
+    "created_at",
+    "id",
+    "run_id"
+   ]
+  },
+  {
+   "table": "payout_upload_transaction",
+   "columns": [
+    "client_id",
+    "created_at",
+    "failure_row",
+    "file_path",
+    "file_status",
+    "file_type",
+    "id",
+    "run_id",
+    "success_row",
+    "total_row"
+   ]
+  },
+  {
+   "table": "pd_rate_constraints_map",
+   "columns": [
+    "business_id",
+    "created_at",
+    "department_id",
+    "entity_id",
+    "id",
+    "level_id",
+    "location_id",
+    "rate_id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "per_diem_rate_change_logger",
+   "columns": [
+    "created_at",
+    "id",
+    "new_value",
+    "old_value",
+    "parameter",
+    "rate_id",
+    "user_id"
+   ]
+  },
+  {
+   "table": "per_diem_rates",
+   "columns": [
+    "apply_travel_hours",
+    "client_id",
+    "created_at",
+    "currency",
+    "deleted",
+    "enabled",
+    "end_duration",
+    "id",
+    "is_default",
+    "name",
+    "priority_order",
+    "rate",
+    "start_duration",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "per_diem_time_percentage",
+   "columns": [
+    "client_id",
+    "created_at",
+    "from_time",
+    "id",
+    "percentage_of_rate",
+    "status",
+    "to_time",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "permissions_blacklist",
+   "columns": [
+    "created_at",
+    "delete",
+    "id",
+    "permission_id",
+    "read",
+    "role_id",
+    "updated_at",
+    "user_id",
+    "write"
+   ]
+  },
+  {
+   "table": "permissions_master",
+   "columns": [
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "pm_metrics_expense",
+   "columns": [
+    "Amount",
+    "Approval requested at",
+    "Approval State",
+    "Approved on Date",
+    "Client ID",
+    "Company Status",
+    "company_name",
+    "created_at",
+    "currency",
+    "days",
+    "Department ID",
+    "Department Name",
+    "difference",
+    "Expense Category",
+    "Expense ID",
+    "Expense Merchant",
+    "Expense Status",
+    "Is Expense Incured Outside Policy",
+    "Mileage",
+    "Paid Date",
+    "Payment Processing Date",
+    "Platform",
+    "Receipt",
+    "Region",
+    "Reimbursement",
+    "Report ID",
+    "Report Last Updated At",
+    "Report Sent Back",
+    "Report Status",
+    "Report Submitted",
+    "spent_at"
+   ]
+  },
+  {
+   "table": "policy",
+   "columns": [
+    "action_type",
+    "admin_comment",
+    "attribute_custom_value",
+    "attribute_ids",
+    "attribute_type_id",
+    "category_id",
+    "client_id",
+    "condition",
+    "created_at",
+    "dep",
+    "entity",
+    "grade",
+    "id",
+    "level",
+    "limit_val",
+    "max_amount",
+    "min_amount",
+    "name",
+    "policy_attribute_condition_id",
+    "receipt_mandatory_amount",
+    "report_type",
+    "status",
+    "uid",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "policy_attribute_condition",
+   "columns": [
+    "condition",
+    "id"
+   ]
+  },
+  {
+   "table": "policy_status",
+   "columns": [
+    "id",
+    "status"
+   ]
+  },
+  {
+   "table": "policy_violation",
+   "columns": [
+    "amount_diff",
+    "attributes_violation",
+    "created_at",
+    "expense_id",
+    "id",
+    "is_delete",
+    "policy_id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "receipts",
+   "columns": [
+    "created_at",
+    "expense_id",
+    "id",
+    "name",
+    "path",
+    "type"
+   ]
+  },
+  {
+   "table": "receipts_attribute_mapping",
+   "columns": [
+    "ccam_id",
+    "created_at",
+    "expense_id",
+    "id",
+    "name",
+    "path",
+    "type"
+   ]
+  },
+  {
+   "table": "redash_type",
+   "columns": [
+    "id",
+    "type"
+   ]
+  },
+  {
+   "table": "reimbursements",
+   "columns": [
+    "created_at",
+    "id",
+    "report_id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "report_category_sections",
+   "columns": [
+    "attrs_to_show",
+    "client_id",
+    "created_at",
+    "default",
+    "id",
+    "name",
+    "status"
+   ]
+  },
+  {
+   "table": "report_creation_preferences",
+   "columns": [
+    "client_id",
+    "created_at",
+    "day_of_month",
+    "day_of_week",
+    "frequency_type",
+    "id",
+    "is_active",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "report_download_status",
+   "columns": [
+    "created_at",
+    "id",
+    "status"
+   ]
+  },
+  {
+   "table": "report_upload_history",
+   "columns": [
+    "amount",
+    "client_id",
+    "created_at",
+    "currency",
+    "error_coloumn",
+    "error_coloumn_value",
+    "id",
+    "payment_date",
+    "report_id",
+    "run_id",
+    "state",
+    "status",
+    "transcation_id",
+    "utr"
+   ]
+  },
+  {
+   "table": "reports",
+   "columns": [
+    "created_at",
+    "id",
+    "is_web",
+    "module",
+    "name",
+    "paid_by_ach",
+    "processed_by_ach",
+    "push_to_accounting_service",
+    "sent_back",
+    "status",
+    "submitted_at",
+    "uid",
+    "updated_at",
+    "user_id",
+    "was_ach_eligible"
+   ]
+  },
+  {
+   "table": "reports_download_type",
+   "columns": [
+    "client_id",
+    "created_at",
+    "id",
+    "type"
+   ]
+  },
+  {
+   "table": "reports_status",
+   "columns": [
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "reverse_integration_type_master",
+   "columns": [
+    "id",
+    "type"
+   ]
+  },
+  {
+   "table": "roles_client_mapper",
+   "columns": [
+    "client_id",
+    "id",
+    "role_id"
+   ]
+  },
+  {
+   "table": "roles_master",
+   "columns": [
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "rp_mapper",
+   "columns": [
+    "created_at",
+    "delete",
+    "id",
+    "permission_id",
+    "rc_map_id",
+    "read",
+    "updated_at",
+    "write"
+   ]
+  },
+  {
+   "table": "saved_views",
+   "columns": [
+    "client_id",
+    "created_at",
+    "filters",
+    "id",
+    "is_active",
+    "updated_at",
+    "view_name"
+   ]
+  },
+  {
+   "table": "scheduled_reports",
+   "columns": [
+    "cc_emails",
+    "created_at",
+    "download_type",
+    "frequency",
+    "id",
+    "last_run",
+    "name",
+    "start_date",
+    "status",
+    "to_emails",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "sent_email",
+   "columns": [
+    "action",
+    "created_at",
+    "email_body",
+    "email_from",
+    "email_sent_status",
+    "email_subject",
+    "email_to",
+    "id",
+    "updated_at",
+    "user_name"
+   ]
+  },
+  {
+   "table": "service_integrations",
+   "columns": [
+    "client_id",
+    "created_at",
+    "finance_accounting",
+    "finance_accounting_type",
+    "hrms_configuration_type",
+    "hrms_configured",
+    "id",
+    "payroll_configuration_type",
+    "payroll_configured",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "service_intigration_requests",
+   "columns": [
+    "client_id",
+    "created_at",
+    "id",
+    "integration_request",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "sso_provider",
+   "columns": [
+    "end_point",
+    "id",
+    "mobile_sso_params",
+    "sso_method",
+    "sso_name",
+    "stamp_created",
+    "stamp_updated"
+   ]
+  },
+  {
+   "table": "status_change_logger",
+   "columns": [
+    "action",
+    "created_at",
+    "id",
+    "uid",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "tax_rates",
+   "columns": [
+    "category_id",
+    "client_id",
+    "created_at",
+    "id",
+    "status",
+    "tax_rate"
+   ]
+  },
+  {
+   "table": "template_level_type",
+   "columns": [
+    "id",
+    "level"
+   ]
+  },
+  {
+   "table": "transaction_types",
+   "columns": [
+    "created_at",
+    "id",
+    "name",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "transactions",
+   "columns": [
+    "account_id",
+    "amount",
+    "client_id",
+    "created_at",
+    "currency",
+    "id",
+    "merchant_name",
+    "transaction_date",
+    "transaction_id",
+    "transaction_status",
+    "trip_id",
+    "updated_at",
+    "user_id",
+    "vendor_account_id",
+    "vendor_name",
+    "vendor_transaction_status"
+   ]
+  },
+  {
+   "table": "transactions_reference",
+   "columns": [
+    "amount",
+    "comments",
+    "created_at",
+    "id",
+    "payment_date",
+    "reimbursement_id",
+    "txn_ref",
+    "updated_at",
+    "utr"
+   ]
+  },
+  {
+   "table": "travel_exp_attribute_mapping",
+   "columns": [
+    "attribute_id",
+    "client_id",
+    "created_at",
+    "id",
+    "travel_display_key",
+    "travel_key"
+   ]
+  },
+  {
+   "table": "travel_nudge_config",
+   "columns": [
+    "client_id",
+    "created_at",
+    "display_popup",
+    "id",
+    "navigation_count",
+    "read_more_count",
+    "skip_count",
+    "soft_nudge_count",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "user",
+   "columns": [
+    "bu_id",
+    "client_id",
+    "created_at",
+    "department_id",
+    "email",
+    "emp_lvl",
+    "entity_id",
+    "first_login",
+    "first_name",
+    "id",
+    "il_admin",
+    "img_name",
+    "img_path",
+    "img_type",
+    "last_name",
+    "level_id",
+    "middle_name",
+    "phone",
+    "sso_enabled",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "user_approvers",
+   "columns": [
+    "approver_id",
+    "created_at",
+    "id",
+    "sequence",
+    "status",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "user_custom_details",
+   "columns": [
+    "created_at",
+    "custom_header_id",
+    "id",
+    "updated_at",
+    "user_id",
+    "value"
+   ]
+  },
+  {
+   "table": "user_levels",
+   "columns": [
+    "client_id",
+    "created_at",
+    "id",
+    "level",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "user_personal_emails",
+   "columns": [
+    "created_at",
+    "deleted_at",
+    "email",
+    "id",
+    "status",
+    "updated_at",
+    "user_id",
+    "verified_at"
+   ]
+  },
+  {
+   "table": "user_rc_mapper",
+   "columns": [
+    "created_at",
+    "id",
+    "rc_map_id",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "user_upload_history",
+   "columns": [
+    "approver1",
+    "approver10",
+    "approver2",
+    "approver3",
+    "approver4",
+    "approver5",
+    "approver6",
+    "approver7",
+    "approver8",
+    "approver9",
+    "business_unit",
+    "client_id",
+    "created_at",
+    "custom_attribute_value",
+    "default_currency",
+    "department",
+    "entity",
+    "error_coloumn",
+    "error_coloumn_value",
+    "expense_submitter_email",
+    "first_name",
+    "id",
+    "last_name",
+    "run_id",
+    "status",
+    "user_level"
+   ]
+  },
+  {
+   "table": "user_upload_record",
+   "columns": [
+    "client_id",
+    "created_at",
+    "id",
+    "run_id",
+    "upload_type"
+   ]
+  },
+  {
+   "table": "user_upload_transaction",
+   "columns": [
+    "client_id",
+    "created_at",
+    "failure_row",
+    "file_path",
+    "file_status",
+    "file_type",
+    "id",
+    "run_id",
+    "success_row",
+    "total_row"
+   ]
+  },
+  {
+   "table": "vendor_transaction_status_mapping",
+   "columns": [
+    "created_at",
+    "id",
+    "is_active",
+    "normalized_status",
+    "updated_at",
+    "vendor_name",
+    "vendor_status"
+   ]
+  },
+  {
+   "table": "xero_request_history",
+   "columns": [
+    "created_at",
+    "data_type",
+    "id",
+    "is_retry",
+    "last_run_date",
+    "message",
+    "run_id",
+    "status",
+    "uid",
+    "updated_at",
+    "xero_request",
+    "xero_response"
+   ]
+  },
+  {
+   "table": "xero_service_authorization",
+   "columns": [
+    "access_token",
+    "client_id",
+    "client_service_configuration_id",
+    "created_at",
+    "id",
+    "refresh_token",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "xero_service_config",
+   "columns": [
+    "client_id",
+    "created_at",
+    "created_by",
+    "error_mails_to",
+    "id",
+    "service_client_id",
+    "service_client_secret",
+    "status",
+    "updated_at",
+    "updated_by",
+    "xero_organizations_names"
+   ]
+  }
+ ]
+}

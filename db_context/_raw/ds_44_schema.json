@@ -1,0 +1,591 @@
+{
+ "id": 44,
+ "name": "Cards Database",
+ "schema": [
+  {
+   "table": "alembic_version",
+   "columns": [
+    "version_num"
+   ]
+  },
+  {
+   "table": "approval_rule_employees",
+   "columns": [
+    "approval_rule_id",
+    "employee_id",
+    "id",
+    "created_at"
+   ]
+  },
+  {
+   "table": "approval_rules",
+   "columns": [
+    "client_id",
+    "rule_description",
+    "limit_usd",
+    "allowed_frequency",
+    "created_by",
+    "updated_by",
+    "id",
+    "is_active",
+    "created_at",
+    "updated_at",
+    "allow_card_edit",
+    "allow_card_lock",
+    "allow_card_close"
+   ]
+  },
+  {
+   "table": "audit_log",
+   "columns": [
+    "action",
+    "user_id",
+    "ip_address",
+    "browser_details",
+    "id",
+    "new_values",
+    "created_at",
+    "old_values",
+    "function_details",
+    "action_type",
+    "action_table",
+    "action_table_pk",
+    "is_failed"
+   ]
+  },
+  {
+   "table": "billing_cycle",
+   "columns": [
+    "client_account_id",
+    "start_date",
+    "end_date",
+    "cycle_start",
+    "cycle_type",
+    "active_cycle",
+    "id",
+    "closing_balance",
+    "created_at",
+    "opening_balance",
+    "attributes"
+   ]
+  },
+  {
+   "table": "card_application_additional_documents",
+   "columns": [
+    "form_id",
+    "question_id",
+    "original_filename",
+    "s3_key",
+    "content_type",
+    "uploaded_by",
+    "id",
+    "created_at"
+   ]
+  },
+  {
+   "table": "card_application_everify",
+   "columns": [
+    "form_id",
+    "email",
+    "otp_hash",
+    "otp_expires_at",
+    "signature_hash",
+    "verified_at",
+    "client_ip",
+    "id",
+    "is_verified",
+    "created_at",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "card_application_form_data",
+   "columns": [
+    "form_id",
+    "data",
+    "last_saved_by",
+    "correction_fields",
+    "id",
+    "created_at",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "card_application_otps",
+   "columns": [
+    "form_id",
+    "email",
+    "otp_hash",
+    "expires_at",
+    "id",
+    "created_at"
+   ]
+  },
+  {
+   "table": "card_application_sessions",
+   "columns": [
+    "form_id",
+    "email",
+    "token_hash",
+    "expires_at",
+    "id",
+    "created_at"
+   ]
+  },
+  {
+   "table": "card_application_signwell",
+   "columns": [
+    "form_id",
+    "document_type",
+    "signwell_document_id",
+    "signed_document_s3_key",
+    "id",
+    "status",
+    "created_at",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "card_applications",
+   "columns": [
+    "form_id",
+    "company_name",
+    "email_list",
+    "pdf_link",
+    "created_by",
+    "id",
+    "nda_signed",
+    "created_at",
+    "updated_at",
+    "status",
+    "primary_applicant_email"
+   ]
+  },
+  {
+   "table": "card_profile_limit",
+   "columns": [
+    "attributes",
+    "card_type_id",
+    "id"
+   ]
+  },
+  {
+   "table": "card_providers",
+   "columns": [
+    "name",
+    "code",
+    "id"
+   ]
+  },
+  {
+   "table": "card_status",
+   "columns": [
+    "status_name",
+    "id"
+   ]
+  },
+  {
+   "table": "card_sub_types",
+   "columns": [
+    "name",
+    "id"
+   ]
+  },
+  {
+   "table": "card_types",
+   "columns": [
+    "attributes",
+    "card_provider_id",
+    "vendor_id",
+    "id",
+    "name",
+    "code"
+   ]
+  },
+  {
+   "table": "cards",
+   "columns": [
+    "credit_limit",
+    "attributes",
+    "created_at",
+    "updated_at",
+    "first_name",
+    "last_name",
+    "card_label",
+    "dial_code",
+    "mobile_number",
+    "card_status_id",
+    "user_id",
+    "currency_id",
+    "created_by",
+    "updated_by",
+    "id",
+    "client_card_type_id",
+    "balance",
+    "card_token",
+    "is_enabled",
+    "expiry_date",
+    "issued_date",
+    "masked_card_number",
+    "on_hold",
+    "total_spend",
+    "card_sub_type_id",
+    "fingerprint"
+   ]
+  },
+  {
+   "table": "cards.account_user",
+   "columns": [
+    "password",
+    "last_login",
+    "is_superuser",
+    "email",
+    "first_name",
+    "last_name",
+    "no_of_visits",
+    "is_active",
+    "is_staff",
+    "date_joined",
+    "language",
+    "company_id",
+    "role",
+    "is_pwd_migrated",
+    "credentials_sent",
+    "first_login",
+    "id",
+    "salutation",
+    "password_md5"
+   ]
+  },
+  {
+   "table": "cards.alembic_version",
+   "columns": [
+    "version_num"
+   ]
+  },
+  {
+   "table": "cards.cards",
+   "columns": [
+    "masked_card_number",
+    "first_name",
+    "last_name",
+    "card_label",
+    "dial_code",
+    "mobile_number",
+    "expiry_date",
+    "issued_date",
+    "card_status_id",
+    "client_account_id",
+    "credit_limit",
+    "user_id",
+    "card_attributes",
+    "currency_id",
+    "created_by",
+    "updated_by",
+    "id",
+    "is_activated",
+    "created_at",
+    "updated_at",
+    "card_emp_id"
+   ]
+  },
+  {
+   "table": "casbin_rule",
+   "columns": [
+    "ptype",
+    "v0",
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5",
+    "id"
+   ]
+  },
+  {
+   "table": "cashback",
+   "columns": [
+    "transaction_date",
+    "amount",
+    "client_account_id",
+    "transaction_id",
+    "percentage",
+    "currency_id",
+    "id",
+    "vendor_account_id",
+    "created_at",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "cashback_processing_status",
+   "columns": [
+    "status_name",
+    "id"
+   ]
+  },
+  {
+   "table": "cashback_redeem",
+   "columns": [
+    "currency_id",
+    "client_account_id",
+    "id",
+    "year",
+    "month",
+    "payment_reference_id",
+    "cashback_received",
+    "cashback_sent",
+    "cashback_earned",
+    "created_at",
+    "updated_at",
+    "transaction_date"
+   ]
+  },
+  {
+   "table": "client_account_address",
+   "columns": [
+    "address_line_1",
+    "address_line_2",
+    "city",
+    "zip",
+    "shipping_method",
+    "id",
+    "full_name",
+    "client_account_id",
+    "country",
+    "state"
+   ]
+  },
+  {
+   "table": "client_account_credentials",
+   "columns": [
+    "app_id",
+    "app_secret",
+    "client_account_id",
+    "status",
+    "id",
+    "created_at"
+   ]
+  },
+  {
+   "table": "client_accounts",
+   "columns": [
+    "total_limit",
+    "current_balance",
+    "attributes",
+    "client_id",
+    "account_id",
+    "account_type",
+    "id",
+    "currency_id",
+    "on_hold"
+   ]
+  },
+  {
+   "table": "client_card_type",
+   "columns": [
+    "attributes",
+    "client_account_id",
+    "card_type_id",
+    "currency_id",
+    "id"
+   ]
+  },
+  {
+   "table": "client_cashback_detail",
+   "columns": [
+    "client_account_id",
+    "rules",
+    "cashback_balance_amount",
+    "updated_at",
+    "id"
+   ]
+  },
+  {
+   "table": "client_deposits",
+   "columns": [
+    "client_account_id",
+    "currency_id",
+    "vendor_reference_code",
+    "id",
+    "amount",
+    "date_of_deposit",
+    "attributes",
+    "created_at"
+   ]
+  },
+  {
+   "table": "currency",
+   "columns": [
+    "num_decimal_places",
+    "sign",
+    "currency",
+    "id",
+    "iso_currency_code",
+    "name"
+   ]
+  },
+  {
+   "table": "employees",
+   "columns": [
+    "products",
+    "first_name",
+    "last_name",
+    "email",
+    "company_id",
+    "active",
+    "created_at",
+    "updated_at",
+    "id",
+    "mobile_number",
+    "dial_code",
+    "profile_photo"
+   ]
+  },
+  {
+   "table": "itilite_transactions_recon",
+   "columns": [
+    "transaction_id",
+    "mis_seqNumber",
+    "trip_id",
+    "id",
+    "created_at",
+    "updated_at",
+    "remarks"
+   ]
+  },
+  {
+   "table": "merchant_details",
+   "columns": [
+    "card_provider_id",
+    "is_group",
+    "id",
+    "mcc_id",
+    "address",
+    "attributes",
+    "name",
+    "abbreviated_name",
+    "website_url",
+    "logo",
+    "tcc_code"
+   ]
+  },
+  {
+   "table": "permissions",
+   "columns": [
+    "permission_code",
+    "permission_name",
+    "id",
+    "permission_description"
+   ]
+  },
+  {
+   "table": "pg_users",
+   "columns": [
+    "usename",
+    "usesysid",
+    "usecreatedb",
+    "usesuper",
+    "userepl",
+    "usebypassrls",
+    "valuntil",
+    "useconfig"
+   ]
+  },
+  {
+   "table": "roles",
+   "columns": [
+    "role_code",
+    "role_name",
+    "client_id",
+    "id",
+    "role_description"
+   ]
+  },
+  {
+   "table": "statement_reports",
+   "columns": [
+    "billing_cycle_id",
+    "report_type",
+    "download_url",
+    "active",
+    "id",
+    "created_at"
+   ]
+  },
+  {
+   "table": "transaction_event",
+   "columns": [
+    "transaction_event_date",
+    "amount",
+    "merchant_details",
+    "pos",
+    "attributes",
+    "transaction_id",
+    "vendor_unique_event_id",
+    "vendor_transaction_id",
+    "vendor_approval_id",
+    "type",
+    "currency_id",
+    "created_at",
+    "id",
+    "event_payload",
+    "card_token"
+   ]
+  },
+  {
+   "table": "transactions",
+   "columns": [
+    "transaction_date",
+    "amount",
+    "merchant_details",
+    "pos",
+    "attributes",
+    "created_at",
+    "card_id",
+    "vendor_transaction_id",
+    "type",
+    "currency_id",
+    "id",
+    "status",
+    "updated_at",
+    "card_token",
+    "vendor_approval_id",
+    "auth_amount",
+    "on_hold_amount",
+    "cashback_processing_status",
+    "actual_amount",
+    "actual_geo_location",
+    "actual_currency",
+    "posted_amount",
+    "posted_date",
+    "authorization_time"
+   ]
+  },
+  {
+   "table": "vendor_accounts",
+   "columns": [
+    "account_info",
+    "name",
+    "type",
+    "id",
+    "default_timezone",
+    "attributes"
+   ]
+  },
+  {
+   "table": "vendor_response_mapping",
+   "columns": [
+    "attributes",
+    "vendor_account_id",
+    "service_type",
+    "response_type",
+    "vendor_response_code",
+    "vendor_response",
+    "itilite_response",
+    "itilite_corrective_action",
+    "id"
+   ]
+  }
+ ]
+}

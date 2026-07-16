@@ -1,0 +1,12 @@
+{
+  "task": "weekly-sbt-pipeline-preflight",
+  "created_at": "2026-07-16T08:17:18+00:00",
+  "state": "retrieved",
+  "request_sha256": "dda066074b5edecd79cabde617df0756470574b98dc0ea3ff6e9de0a2ce98752",
+  "excluded_query_ids": [],
+  "artifacts": [
+    "request.md",
+    "spec.json",
+    "context.json"
+  ]
+}

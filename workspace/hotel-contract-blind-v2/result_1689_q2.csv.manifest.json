@@ -1,0 +1,15 @@
+{
+  "path": "C:\\Users\\Virendra.Santosh\\Desktop\\Propel\\data_analyst_agent\\workspace\\hotel-contract-blind-v2\\result_1689_q2.csv",
+  "query_result_id": 11695109,
+  "row_count": 31,
+  "columns": [
+    "Recommended Property to Negotiate",
+    "City",
+    "Non-Contracted Bookings",
+    "Total Non-Contracted Nights",
+    "Total Non-Contracted Spend (USD)",
+    "Potential Savings (USD)"
+  ],
+  "sha256": "9edda12dbf638a8533207b7c9211bd74d3aafda200f6cfe00f7f7dac86514df3",
+  "manifest_path": "C:\\Users\\Virendra.Santosh\\Desktop\\Propel\\data_analyst_agent\\workspace\\hotel-contract-blind-v2\\result_1689_q2.csv.manifest.json"
+}

@@ -1,0 +1,41 @@
+{
+  "task": "weekly-self-serve-changes-sbt",
+  "state": "certified",
+  "metric_id": "weekly_modification_sbt",
+  "redash_query_id": 5872,
+  "redash_url": "https://analytics1.itilite.net/queries/5872",
+  "is_draft": true,
+  "parameters": {
+    "client_id": "1388",
+    "start_date": "2026-04-01",
+    "end_date": "2026-06-30"
+  },
+  "query_sha256": "bfb83d6af6cbcfed85e17280b5cfd34987f34ee2ddc9f4e280f0de39937df7e3",
+  "query_result_id": 11695163,
+  "csv": {
+    "path": "C:\\Users\\Virendra.Santosh\\Desktop\\Propel\\data_analyst_agent\\workspace\\weekly-self-serve-changes-sbt\\result.csv",
+    "query_result_id": 11695163,
+    "row_count": 32,
+    "columns": [
+      "Week Start",
+      "Travel Vertical",
+      "Modified Legs",
+      "Self-Service Modified Legs",
+      "Modification SBT (%)"
+    ],
+    "sha256": "daa068b85fdd984ee8fad30fb45c1d3e884a9e69c641f98e2ee616f3de0ad007",
+    "manifest_path": "C:\\Users\\Virendra.Santosh\\Desktop\\Propel\\data_analyst_agent\\workspace\\weekly-self-serve-changes-sbt\\result.csv.manifest.json"
+  },
+  "validation_status": "pass",
+  "artifacts": [
+    "request.md",
+    "spec.json",
+    "context.json",
+    "query.sql",
+    "static_validation.json",
+    "result.csv",
+    "result.csv.manifest.json",
+    "validation.json",
+    "run_manifest.json"
+  ]
+}

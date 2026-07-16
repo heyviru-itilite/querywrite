@@ -1,0 +1,12 @@
+{
+  "task": "all-cancelled-trips-today-final",
+  "created_at": "2026-07-16T09:19:01+00:00",
+  "state": "retrieved",
+  "request_sha256": "3e4ce2eb268eef29de8624056a0474bd68001e44217fcef0f07bd66b19e0ae20",
+  "excluded_query_ids": [],
+  "artifacts": [
+    "request.md",
+    "spec.json",
+    "context.json"
+  ]
+}

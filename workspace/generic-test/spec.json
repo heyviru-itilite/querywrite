@@ -1,0 +1,35 @@
+{
+  "question": "Show weekly booking count by status for client 1388 from 2026-04-01 to 2026-04-30",
+  "metric_id": "weekly_modification_sbt",
+  "datasource_id": 4,
+  "grain": "one row per week and travel vertical, plus an overall row per week",
+  "dimensions": [
+    "week_start",
+    "travel_vertical"
+  ],
+  "measures": [
+    "modified_legs",
+    "self_service_modified_legs",
+    "modification_sbt_percentage"
+  ],
+  "client_scope": {
+    "client_id": 1388
+  },
+  "time_scope": {
+    "start_date": "2026-04-01",
+    "end_date": "2026-04-30",
+    "basis": null
+  },
+  "thresholds": {
+    "minimum_nights": null,
+    "savings_rate": null
+  },
+  "business_rules": {
+    "historical_contracted": null,
+    "adjustment_rows": null,
+    "cancellations": null
+  },
+  "requested_csv": false,
+  "unresolved_assumptions": [],
+  "status": "ready_for_probes"
+}

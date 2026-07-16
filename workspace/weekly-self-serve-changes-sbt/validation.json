@@ -1,0 +1,15 @@
+{
+  "artifact": "C:\\Users\\Virendra.Santosh\\Desktop\\Propel\\data_analyst_agent\\workspace\\weekly-self-serve-changes-sbt\\result.csv",
+  "sha256": "daa068b85fdd984ee8fad30fb45c1d3e884a9e69c641f98e2ee616f3de0ad007",
+  "row_count": 32,
+  "columns": [
+    "Week Start",
+    "Travel Vertical",
+    "Modified Legs",
+    "Self-Service Modified Legs",
+    "Modification SBT (%)"
+  ],
+  "errors": [],
+  "warnings": [],
+  "status": "pass"
+}

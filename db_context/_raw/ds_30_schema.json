@@ -1,0 +1,1491 @@
+{
+ "id": 30,
+ "name": "User-API-Prod",
+ "schema": [
+  {
+   "table": "account_company",
+   "columns": [
+    "address",
+    "city",
+    "country",
+    "created_at",
+    "extra_fields",
+    "id",
+    "is_active",
+    "is_churned",
+    "is_test",
+    "name",
+    "state",
+    "two_fa_enabled",
+    "updated_at",
+    "zip_code"
+   ]
+  },
+  {
+   "table": "account_provider",
+   "columns": [
+    "allowed_hosts",
+    "app_name",
+    "client_id",
+    "created_at",
+    "id",
+    "secret",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "account_user",
+   "columns": [
+    "company_id",
+    "credentials_sent",
+    "date_joined",
+    "email",
+    "first_login",
+    "first_name",
+    "force_reset_password",
+    "id",
+    "is_active",
+    "is_central_booker",
+    "is_pwd_migrated",
+    "is_staff",
+    "is_superuser",
+    "language",
+    "last_login",
+    "last_name",
+    "no_of_visits",
+    "password",
+    "password_md5",
+    "role",
+    "salutation"
+   ]
+  },
+  {
+   "table": "account_user_groups",
+   "columns": [
+    "group_id",
+    "id",
+    "user_id"
+   ]
+  },
+  {
+   "table": "account_user_user_permissions",
+   "columns": [
+    "id",
+    "permission_id",
+    "user_id"
+   ]
+  },
+  {
+   "table": "airline_iata",
+   "columns": [
+    "airline_name",
+    "iata_code",
+    "id"
+   ]
+  },
+  {
+   "table": "approval_company_mapping",
+   "columns": [
+    "company_id",
+    "id",
+    "mapped_company_id"
+   ]
+  },
+  {
+   "table": "approver_label_by_company",
+   "columns": [
+    "created_at",
+    "created_by",
+    "id",
+    "is_default",
+    "label",
+    "pcm_id",
+    "sequence",
+    "updated_at",
+    "updated_by"
+   ]
+  },
+  {
+   "table": "approver_user_mapping",
+   "columns": [
+    "approver_pum_id",
+    "created_at",
+    "created_by",
+    "id",
+    "is_active",
+    "sequence",
+    "updated_at",
+    "updated_by",
+    "user_pum_id"
+   ]
+  },
+  {
+   "table": "approvers",
+   "columns": [
+    "created_at",
+    "created_by",
+    "id",
+    "is_active",
+    "pum_id",
+    "updated_at",
+    "updated_by"
+   ]
+  },
+  {
+   "table": "approvers_sync_job_audit",
+   "columns": [
+    "created_at",
+    "from_page_no",
+    "id",
+    "product_type",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "archetype_config",
+   "columns": [
+    "archetype_id",
+    "country",
+    "country_code",
+    "created_at",
+    "currency_code",
+    "id",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "audit_trail",
+   "columns": [
+    "action",
+    "created_at",
+    "created_by_id",
+    "id",
+    "new_data",
+    "old_data",
+    "req_id",
+    "table"
+   ]
+  },
+  {
+   "table": "audit_trail_new",
+   "columns": [
+    "action",
+    "created_at",
+    "created_by",
+    "id",
+    "new_data",
+    "old_data",
+    "req_id",
+    "table_name",
+    "user_id"
+   ]
+  },
+  {
+   "table": "auth_group",
+   "columns": [
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "auth_group_permissions",
+   "columns": [
+    "group_id",
+    "id",
+    "permission_id"
+   ]
+  },
+  {
+   "table": "auth_permission",
+   "columns": [
+    "codename",
+    "content_type_id",
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "axes_accessattempt",
+   "columns": [
+    "attempt_time",
+    "failures_since_start",
+    "get_data",
+    "http_accept",
+    "id",
+    "ip_address",
+    "path_info",
+    "post_data",
+    "user_agent",
+    "username"
+   ]
+  },
+  {
+   "table": "axes_accesslog",
+   "columns": [
+    "attempt_time",
+    "http_accept",
+    "id",
+    "ip_address",
+    "logout_time",
+    "path_info",
+    "user_agent",
+    "username"
+   ]
+  },
+  {
+   "table": "blocked_domains",
+   "columns": [
+    "active",
+    "created_at",
+    "domain_name",
+    "id"
+   ]
+  },
+  {
+   "table": "bulk_status",
+   "columns": [
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "bulkupload_batches",
+   "columns": [
+    "created_at",
+    "end",
+    "id",
+    "job_id",
+    "no_of_failure",
+    "no_of_success",
+    "start",
+    "updated_at",
+    "user_exist"
+   ]
+  },
+  {
+   "table": "bulkupload_jobs",
+   "columns": [
+    "action_type",
+    "approvers_validated_batches",
+    "company_id",
+    "completed_batches",
+    "created_at",
+    "error_message",
+    "exist_users",
+    "file_path",
+    "id",
+    "invalid_users",
+    "is_error",
+    "job_completed",
+    "status_id",
+    "total_batches",
+    "total_users",
+    "total_valid_batches",
+    "updated_at",
+    "uploader_id",
+    "valid_users",
+    "validated_batches"
+   ]
+  },
+  {
+   "table": "business_unit",
+   "columns": [
+    "code",
+    "company_id",
+    "created_at",
+    "id",
+    "name",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "client_login_device",
+   "columns": [
+    "browser",
+    "browser_version",
+    "created_at",
+    "device",
+    "id",
+    "ip_address",
+    "last_login",
+    "os",
+    "user_id"
+   ]
+  },
+  {
+   "table": "company_configs",
+   "columns": [
+    "company_id",
+    "country_code",
+    "country_contact_code",
+    "date_format_id",
+    "enable_bfo",
+    "enable_bfo_staff",
+    "global_currency",
+    "id"
+   ]
+  },
+  {
+   "table": "company_domain",
+   "columns": [
+    "company_id",
+    "created_at",
+    "created_by",
+    "domain_name",
+    "id",
+    "is_active",
+    "updated_at",
+    "updated_by"
+   ]
+  },
+  {
+   "table": "company_signup_link",
+   "columns": [
+    "created_at",
+    "generated_by_id",
+    "generated_for",
+    "hubspot_link",
+    "id",
+    "is_test",
+    "req_id",
+    "status",
+    "subscription",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "company_sso_mapping",
+   "columns": [
+    "company_id",
+    "created_at",
+    "created_by",
+    "id",
+    "is_default",
+    "sso_enabled",
+    "sso_only",
+    "sso_provider_id",
+    "updated_at",
+    "updated_by"
+   ]
+  },
+  {
+   "table": "company_tc_log",
+   "columns": [
+    "company_id",
+    "id",
+    "tc_version_id",
+    "timestamp",
+    "user_email"
+   ]
+  },
+  {
+   "table": "country_code",
+   "columns": [
+    "code",
+    "country_name",
+    "currency_code",
+    "dial_code",
+    "id",
+    "nationality"
+   ]
+  },
+  {
+   "table": "custom_attribute",
+   "columns": [
+    "attribute_column",
+    "company_id",
+    "created_at",
+    "created_by",
+    "field_name",
+    "field_type",
+    "id",
+    "is_active",
+    "is_default",
+    "optional",
+    "updated_at",
+    "updated_by"
+   ]
+  },
+  {
+   "table": "custom_attribute_value",
+   "columns": [
+    "created_at",
+    "created_by",
+    "custom_field_id",
+    "field_value",
+    "id",
+    "is_active",
+    "updated_at",
+    "updated_by",
+    "user_id"
+   ]
+  },
+  {
+   "table": "date_format",
+   "columns": [
+    "code_format",
+    "format",
+    "formatted_date",
+    "id"
+   ]
+  },
+  {
+   "table": "deactivated_users",
+   "columns": [
+    "created_at",
+    "deactivated_by_id",
+    "hrms",
+    "id",
+    "job_id",
+    "updated_at",
+    "users"
+   ]
+  },
+  {
+   "table": "default_company_configs",
+   "columns": [
+    "id",
+    "order_set",
+    "priority",
+    "status",
+    "table_attrs",
+    "table_name",
+    "type"
+   ]
+  },
+  {
+   "table": "delegation_audit_log",
+   "columns": [
+    "action",
+    "actor_user_id",
+    "created_at",
+    "delegation_id",
+    "id",
+    "ip_address",
+    "metadata",
+    "updated_at",
+    "user_agent"
+   ]
+  },
+  {
+   "table": "delegation_mapping",
+   "columns": [
+    "company_id",
+    "created_at",
+    "delegate_user_id",
+    "id",
+    "is_active",
+    "primary_user_id",
+    "revoked_at",
+    "revoked_by_id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "department",
+   "columns": [
+    "code",
+    "company_id",
+    "created_at",
+    "dept_head_id",
+    "id",
+    "is_default_dept_head",
+    "name",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "django_admin_log",
+   "columns": [
+    "action_flag",
+    "action_time",
+    "change_message",
+    "content_type_id",
+    "id",
+    "object_id",
+    "object_repr",
+    "user_id"
+   ]
+  },
+  {
+   "table": "django_content_type",
+   "columns": [
+    "app_label",
+    "id",
+    "model"
+   ]
+  },
+  {
+   "table": "django_migrations",
+   "columns": [
+    "app",
+    "applied",
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "django_q_ormq",
+   "columns": [
+    "id",
+    "key",
+    "lock",
+    "payload"
+   ]
+  },
+  {
+   "table": "django_q_schedule",
+   "columns": [
+    "args",
+    "cron",
+    "func",
+    "hook",
+    "id",
+    "kwargs",
+    "minutes",
+    "name",
+    "next_run",
+    "repeats",
+    "schedule_type",
+    "task"
+   ]
+  },
+  {
+   "table": "django_q_task",
+   "columns": [
+    "args",
+    "attempt_count",
+    "func",
+    "group",
+    "hook",
+    "id",
+    "kwargs",
+    "name",
+    "result",
+    "started",
+    "stopped",
+    "success"
+   ]
+  },
+  {
+   "table": "django_rest_passwordreset_resetpasswordtoken",
+   "columns": [
+    "created_at",
+    "id",
+    "ip_address",
+    "key",
+    "user_agent",
+    "user_id"
+   ]
+  },
+  {
+   "table": "django_session",
+   "columns": [
+    "expire_date",
+    "session_data",
+    "session_key"
+   ]
+  },
+  {
+   "table": "download_audit",
+   "columns": [
+    "company_id",
+    "completed_batches",
+    "created_at",
+    "download_type",
+    "downloader_id",
+    "error_message",
+    "file_path",
+    "id",
+    "is_error",
+    "is_validation_failed_record",
+    "total_batches",
+    "total_records",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "email_template",
+   "columns": [
+    "created_at",
+    "from_email",
+    "html_template",
+    "id",
+    "is_html",
+    "is_text",
+    "plain_text",
+    "reply_to",
+    "status",
+    "subject",
+    "template_key",
+    "to_email",
+    "version"
+   ]
+  },
+  {
+   "table": "employee_files",
+   "columns": [
+    "created_at",
+    "file_path",
+    "file_type",
+    "id",
+    "is_active",
+    "updated_at",
+    "user_file_name",
+    "user_id"
+   ]
+  },
+  {
+   "table": "employee_info",
+   "columns": [
+    "base_location",
+    "business_unit_id",
+    "created_at",
+    "currency",
+    "department_id",
+    "designation",
+    "emp_level_id",
+    "employee_id",
+    "entity_id",
+    "id",
+    "itilite_internal_level",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "employee_info_optional",
+   "columns": [
+    "base_location",
+    "business_unit",
+    "company_id",
+    "created_at",
+    "currency",
+    "department",
+    "designation",
+    "emp_level",
+    "employee_id",
+    "entity",
+    "id",
+    "itilite_internal_level",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "employee_info_visible",
+   "columns": [
+    "base_location",
+    "business_unit",
+    "company_id",
+    "created_at",
+    "currency",
+    "department",
+    "designation",
+    "emp_level",
+    "employee_id",
+    "entity",
+    "id",
+    "itilite_internal_level",
+    "role",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "employee_level",
+   "columns": [
+    "code",
+    "company_id",
+    "created_at",
+    "id",
+    "name",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "employee_profile_pic",
+   "columns": [
+    "created_at",
+    "file_path",
+    "icon_path",
+    "id",
+    "updated_at",
+    "user_file_name",
+    "user_id"
+   ]
+  },
+  {
+   "table": "entity",
+   "columns": [
+    "code",
+    "company_id",
+    "country",
+    "created_at",
+    "id",
+    "is_default",
+    "name",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "fretype_config",
+   "columns": [
+    "country",
+    "country_code",
+    "created_at",
+    "currency",
+    "financetype",
+    "fretype_id",
+    "id",
+    "payment_method",
+    "status",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "hotel_brands",
+   "columns": [
+    "chain_id",
+    "hotel_brand_name",
+    "id"
+   ]
+  },
+  {
+   "table": "hotel_loyalty_association",
+   "columns": [
+    "hotel_brand_id",
+    "id",
+    "loyalty_program_id"
+   ]
+  },
+  {
+   "table": "itilite_events.api_logger",
+   "columns": [
+    "created_on",
+    "id",
+    "path",
+    "request",
+    "response",
+    "user_id"
+   ]
+  },
+  {
+   "table": "itilite_events.django_migrations",
+   "columns": [
+    "app",
+    "applied",
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "itilite_events.email_updates",
+   "columns": [
+    "created_on",
+    "email_content",
+    "email_subject",
+    "event_id",
+    "id",
+    "status"
+   ]
+  },
+  {
+   "table": "itilite_events.event_email_jobs",
+   "columns": [
+    "created_on",
+    "email_bcc",
+    "email_cc",
+    "email_update_id",
+    "id",
+    "status",
+    "user_email_address",
+    "user_id",
+    "user_name"
+   ]
+  },
+  {
+   "table": "itilite_events.event_organizers",
+   "columns": [
+    "added_by",
+    "added_on",
+    "event_id",
+    "id",
+    "staff_id",
+    "user_id"
+   ]
+  },
+  {
+   "table": "itilite_events.event_participants",
+   "columns": [
+    "event_id",
+    "id",
+    "invited_by",
+    "invited_on",
+    "rsvp_status",
+    "staff_id",
+    "status_updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "itilite_events.event_reports_tracker",
+   "columns": [
+    "client_id",
+    "created_at",
+    "download_type",
+    "error",
+    "event_id",
+    "id",
+    "report_name",
+    "s3_link",
+    "status",
+    "updated_at",
+    "user_email"
+   ]
+  },
+  {
+   "table": "itilite_events.event_status",
+   "columns": [
+    "id",
+    "name"
+   ]
+  },
+  {
+   "table": "itilite_events.event_trip_participant_mapping",
+   "columns": [
+    "event_trip_id",
+    "id",
+    "participant_id"
+   ]
+  },
+  {
+   "table": "itilite_events.event_trips_mapping",
+   "columns": [
+    "event_id",
+    "id",
+    "trip_id",
+    "trip_linked_by",
+    "trip_linked_date"
+   ]
+  },
+  {
+   "table": "itilite_events.event_updates",
+   "columns": [
+    "created_by",
+    "created_on",
+    "description",
+    "event_id",
+    "id",
+    "pin"
+   ]
+  },
+  {
+   "table": "itilite_events.events",
+   "columns": [
+    "client_id",
+    "created_by",
+    "created_on",
+    "description",
+    "end_date_time",
+    "end_date_timezone",
+    "id",
+    "latitude",
+    "location",
+    "longitude",
+    "name",
+    "start_date_time",
+    "start_date_timezone",
+    "status_id",
+    "updated_by",
+    "updated_on"
+   ]
+  },
+  {
+   "table": "itilite_permission",
+   "columns": [
+    "app_name",
+    "created_at",
+    "id",
+    "name",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "itilite_role_permissions",
+   "columns": [
+    "add",
+    "change",
+    "created_at",
+    "delete",
+    "group_id",
+    "id",
+    "permission_id",
+    "read",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "loyalty_airline_association",
+   "columns": [
+    "airline_id",
+    "id",
+    "loyalty_program_id"
+   ]
+  },
+  {
+   "table": "loyalty_programs",
+   "columns": [
+    "id",
+    "loyalty_program_image_url",
+    "primary_loyalty_code",
+    "program_name",
+    "travel_type"
+   ]
+  },
+  {
+   "table": "membership_details",
+   "columns": [
+    "created_at",
+    "created_by",
+    "iata_code",
+    "id",
+    "loyalty_first_name",
+    "loyalty_last_name",
+    "loyalty_program_id_id",
+    "membership_type",
+    "name",
+    "number",
+    "updated_at",
+    "updated_by",
+    "user_id"
+   ]
+  },
+  {
+   "table": "membership_details_backup_21_01_25",
+   "columns": [
+    "created_at",
+    "created_by",
+    "iata_code",
+    "id",
+    "membership_type",
+    "name",
+    "number",
+    "updated_at",
+    "updated_by",
+    "user_id"
+   ]
+  },
+  {
+   "table": "notifications",
+   "columns": [
+    "created_at",
+    "id",
+    "type"
+   ]
+  },
+  {
+   "table": "onboarding_audit",
+   "columns": [
+    "action",
+    "created_at",
+    "geo_location",
+    "id",
+    "req_by",
+    "req_path",
+    "request",
+    "response",
+    "status_code"
+   ]
+  },
+  {
+   "table": "product",
+   "columns": [
+    "created_at",
+    "id",
+    "is_active",
+    "name",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "product_company_mapping",
+   "columns": [
+    "client_id",
+    "company_id",
+    "created_at",
+    "currency",
+    "id",
+    "is_active",
+    "is_default",
+    "is_demo",
+    "product_id",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "product_user_mapping",
+   "columns": [
+    "created_at",
+    "id",
+    "is_active",
+    "is_default",
+    "pcm_id",
+    "role",
+    "updated_at",
+    "user_id"
+   ]
+  },
+  {
+   "table": "request_response",
+   "columns": [
+    "absolute_uri",
+    "body",
+    "created_at",
+    "headers",
+    "id",
+    "method",
+    "path_info",
+    "request_id",
+    "response",
+    "status_code",
+    "updated_at",
+    "user_agent",
+    "user_id"
+   ]
+  },
+  {
+   "table": "request_response_2026_07_08_auto",
+   "columns": [
+    "absolute_uri",
+    "body",
+    "created_at",
+    "headers",
+    "id",
+    "method",
+    "path_info",
+    "request_id",
+    "response",
+    "status_code",
+    "updated_at",
+    "user_agent",
+    "user_id"
+   ]
+  },
+  {
+   "table": "request_response_2026_07_09_auto",
+   "columns": [
+    "absolute_uri",
+    "body",
+    "created_at",
+    "headers",
+    "id",
+    "method",
+    "path_info",
+    "request_id",
+    "response",
+    "status_code",
+    "updated_at",
+    "user_agent",
+    "user_id"
+   ]
+  },
+  {
+   "table": "request_response_2026_07_10_auto",
+   "columns": [
+    "absolute_uri",
+    "body",
+    "created_at",
+    "headers",
+    "id",
+    "method",
+    "path_info",
+    "request_id",
+    "response",
+    "status_code",
+    "updated_at",
+    "user_agent",
+    "user_id"
+   ]
+  },
+  {
+   "table": "sent_email",
+   "columns": [
+    "action",
+    "created_at",
+    "email_content",
+    "email_subject",
+    "from_email",
+    "id",
+    "to_email"
+   ]
+  },
+  {
+   "table": "sign_up",
+   "columns": [
+    "country_code",
+    "created_at",
+    "email",
+    "first_name",
+    "geo_location",
+    "id",
+    "is_expense",
+    "is_test",
+    "is_travel",
+    "last_name",
+    "link_ref_id",
+    "password",
+    "phone_country_code",
+    "phone_number",
+    "req_id",
+    "sha_password",
+    "status",
+    "subscription",
+    "terms_and_conditions",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "sign_up_requests",
+   "columns": [
+    "created_at",
+    "email",
+    "email_verified",
+    "id",
+    "reason",
+    "req_id",
+    "token_creation",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "sso_provider",
+   "columns": [
+    "created_at",
+    "created_by",
+    "display_name",
+    "endpoint",
+    "id",
+    "is_active",
+    "is_default",
+    "mobile_sso_params",
+    "name",
+    "sso_method",
+    "updated_at",
+    "updated_by"
+   ]
+  },
+  {
+   "table": "sync_expense",
+   "columns": [
+    "action_type",
+    "created_at",
+    "id",
+    "parameters",
+    "request",
+    "response",
+    "status",
+    "user_id"
+   ]
+  },
+  {
+   "table": "sync_travel",
+   "columns": [
+    "action_type",
+    "created_at",
+    "id",
+    "key_name",
+    "parameters",
+    "sender_table_name",
+    "status"
+   ]
+  },
+  {
+   "table": "temp_loyalty_programs",
+   "columns": [
+    "alliance_airlines",
+    "major_alliance",
+    "primary_loyalty_code",
+    "program_name"
+   ]
+  },
+  {
+   "table": "tmp_membership_details",
+   "columns": [
+    "created_at",
+    "created_by",
+    "iata_code",
+    "id",
+    "loyalty_program_id_id",
+    "membership_type",
+    "name",
+    "number",
+    "updated_at",
+    "updated_by",
+    "user_id"
+   ]
+  },
+  {
+   "table": "token_blacklist_blacklistedtoken",
+   "columns": [
+    "blacklisted_at",
+    "id",
+    "token_id"
+   ]
+  },
+  {
+   "table": "token_blacklist_outstandingtoken",
+   "columns": [
+    "created_at",
+    "expires_at",
+    "id",
+    "jti",
+    "token",
+    "user_id"
+   ]
+  },
+  {
+   "table": "two_factor_auth_otp",
+   "columns": [
+    "created_at",
+    "expiry",
+    "hashed_otp",
+    "id",
+    "max_attempts_left",
+    "user_id"
+   ]
+  },
+  {
+   "table": "user_data_process",
+   "columns": [
+    "approvers",
+    "base_location",
+    "batch_id",
+    "business_unit",
+    "cards_access",
+    "company_id",
+    "contact_number",
+    "country_code",
+    "country_contact_code",
+    "created_at",
+    "currency",
+    "custom_attributes",
+    "date_of_birth",
+    "date_of_joining",
+    "department",
+    "designation",
+    "email",
+    "employee_id",
+    "employee_level",
+    "entity",
+    "error",
+    "error_columns",
+    "expense_access",
+    "expense_role",
+    "first_name",
+    "flight_seat_preference",
+    "gender",
+    "hrms_action",
+    "id",
+    "is_card",
+    "is_existing",
+    "is_expense",
+    "is_travel",
+    "is_valid_company_user",
+    "is_valid_product_entry",
+    "itilite_internal_level",
+    "job_id",
+    "language",
+    "last_name",
+    "meal_preference",
+    "nationality",
+    "passport_expiry_date",
+    "passport_issue_country",
+    "passport_issue_date",
+    "passport_number",
+    "process_status",
+    "product",
+    "redress_number",
+    "tag",
+    "timezone",
+    "travel_access",
+    "travel_role",
+    "trusted_traveller",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "user_personal_info",
+   "columns": [
+    "contact_number",
+    "country_code",
+    "country_contact_code",
+    "created_at",
+    "created_by",
+    "dob",
+    "gender",
+    "id",
+    "timezone",
+    "updated_at",
+    "updated_by",
+    "user_id"
+   ]
+  },
+  {
+   "table": "user_personal_info_optional",
+   "columns": [
+    "company_id",
+    "contact_number",
+    "country_contact_code",
+    "created_at",
+    "dob",
+    "gender",
+    "id",
+    "timezone",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "user_personal_info_visible",
+   "columns": [
+    "company_id",
+    "contact_number",
+    "country_code",
+    "country_contact_code",
+    "created_at",
+    "created_by",
+    "dob",
+    "gender",
+    "id",
+    "role",
+    "updated_at",
+    "updated_by"
+   ]
+  },
+  {
+   "table": "user_sign_up",
+   "columns": [
+    "action_by",
+    "company_id",
+    "contact_number",
+    "country_contact_code",
+    "created_at",
+    "email",
+    "entity_id",
+    "first_name",
+    "id",
+    "is_verified",
+    "last_name",
+    "password",
+    "password_md5",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "user_signup_audit",
+   "columns": [
+    "created_at",
+    "id",
+    "req_id",
+    "signup_user_email",
+    "signup_user_id",
+    "status"
+   ]
+  },
+  {
+   "table": "user_signup_config",
+   "columns": [
+    "company_id",
+    "created_at",
+    "created_by",
+    "id",
+    "is_notify",
+    "notification_id",
+    "updated_at",
+    "updated_by",
+    "user_id"
+   ]
+  },
+  {
+   "table": "user_tag_details",
+   "columns": [
+    "created_at",
+    "id",
+    "is_active",
+    "updated_at",
+    "user_id",
+    "user_tag_id"
+   ]
+  },
+  {
+   "table": "user_tag_type",
+   "columns": [
+    "created_at",
+    "id",
+    "is_active",
+    "tag_name",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "user_travel_info",
+   "columns": [
+    "created_at",
+    "created_by",
+    "flight_seat_preference",
+    "id",
+    "meal_preference",
+    "nationality",
+    "passport_expiry_date",
+    "passport_issue_country",
+    "passport_issue_date",
+    "passport_number",
+    "redress_number",
+    "trusted_traveller",
+    "updated_at",
+    "updated_by",
+    "user_id"
+   ]
+  },
+  {
+   "table": "user_travel_info_optional",
+   "columns": [
+    "company_id",
+    "created_at",
+    "file_name",
+    "flight_seat_preference",
+    "id",
+    "meal_preference",
+    "nationality",
+    "passport_expiry_date",
+    "passport_issue_country",
+    "passport_issue_date",
+    "passport_number",
+    "redress_number",
+    "trusted_traveller",
+    "updated_at"
+   ]
+  },
+  {
+   "table": "user_travel_info_visible",
+   "columns": [
+    "company_id",
+    "created_at",
+    "created_by",
+    "file_name",
+    "flight_seat_preference",
+    "id",
+    "meal_preference",
+    "nationality",
+    "passport_expiry_date",
+    "passport_issue_country",
+    "passport_issue_date",
+    "passport_number",
+    "redress_number",
+    "role",
+    "trusted_traveller",
+    "updated_at",
+    "updated_by"
+   ]
+  }
+ ]
+}

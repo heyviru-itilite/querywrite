@@ -1,0 +1,158 @@
+﻿Trip ID,Client ID,Client Name,Traveler Staff ID,Traveler Name,Traveler Email,Journey Start Date,Journey End Date,Origin City,Destination City,Trip Actual Total,Cancelled/Updated At,Trip Status
+1916-0289,1916,NAXATRA LABS PRIVATE LIMITED,259894,Verma,piyush@naxatralabs.com,2026-07-18,2026-07-18,"Chennai, India (MAA)","Pune, India (PNQ)",0,2026-07-16 09:16:57,Cancelled
+1232-5304,1232,AGILITAS SPORTS PRIVATE LIMITED,194234,Choudhary,vikas.choudhary@agilitas.in,2026-07-25,2026-08-10,"Bangalore, India (BLR)","Shanghai, China - Pu Dong Airport (PVG)",0,2026-07-16 09:16:45,Cancelled
+0717-7178,717,VECTOR_INFORMATIK_INDIA_PVT_LTD,175383,R A,Harika.RA@vector.com,2026-07-21,2026-07-23,"Bangalore, India (BLR)","Pune, India (PNQ)",0,2026-07-16 09:15:27,Cancelled
+0717-7180,717,VECTOR_INFORMATIK_INDIA_PVT_LTD,110661,Patil,Brahmanand.Patil@vector.com,2026-07-16,2026-07-16,"Chennai, India (MAA)","Bangalore, India (BLR)",0,2026-07-16 09:15:15,Cancelled
+0553-8340,553,PERFIOS,183934,Bora,darshan.bora@perfios.com,2026-07-28,2026-07-31,"Bangalore, India (BLR)","Mumbai, India (BOM)",0,2026-07-16 09:15:02,Cancelled
+1860-2021,1860,NSPIRA,262756,VAMANI,ectn.co@narayanagroup.com,2026-07-18,2026-07-18,"Coimbatore, India (CJB)","Hyderabad, India (HYD)",0,2026-07-16 09:12:38,Cancelled
+0768-3565,768,LOCUZ,158581,SUBASHCHANDRABOSE,Deepajothi.S@locuz.com,2026-07-20,2026-07-22,,,0,2026-07-16 09:09:58,Cancelled
+0768-3563,768,LOCUZ,103956,R,punniakotti.r@locuz.com,2026-07-20,2026-07-24,"Chennai, India (MAA)","Hyderabad, India (HYD)",0,2026-07-16 09:09:56,Cancelled
+0597-43662,597,PERSONAL_BOOKINGS,144044,Bhat,gururaj.bhat@itilite.com,2026-09-19,2026-09-19,"Bangalore, India (BLR)","New Delhi, India (DEL)",0,2026-07-16 09:09:13,Cancelled
+0717-7179,717,VECTOR_INFORMATIK_INDIA_PVT_LTD,107919,Agarwal,Shivam.Agarwal@vector.com,2026-07-20,2026-07-22,"Bangalore, India (BLR)","Pune, India (PNQ)",0,2026-07-16 09:05:56,Cancelled
+0768-3555,768,LOCUZ,158581,SUBASHCHANDRABOSE,Deepajothi.S@locuz.com,2026-07-20,2026-07-22,"Bangalore, India (BLR)","Hyderabad, India (HYD)",0,2026-07-16 09:05:42,Cancelled
+1510-2878,1510,MSI Inc,254535,Khan,idrish.sh@msisurfaces.com,2026-08-22,2026-08-30,"Los Angeles, US (LAX)","Istanbul, Turkey (IST)",0,2026-07-16 09:05:42,Cancelled
+0553-8338,553,PERFIOS,241114,Damodaran,gaurav.damodaran@perfios.com,2026-07-19,2026-07-24,"Dubai, UAE (DXB)","Riyadh, Saudi Arabia (RUH)",0,2026-07-16 09:04:19,Cancelled
+0546-0735,546,JUMIO,167166,Jangid,sunilk.jangid@jumio.com,2026-10-04,2026-10-08,"Jaipur, India (JAI)","Goa, India (GOI)",0,2026-07-16 08:52:27,Cancelled
+0888-2384,888,Suntec,142769,Team,manjuvp@suntecgroup.com,2026-08-03,2026-09-06,"Paris, France - Charles De Gaulle Airport (CDG)","Paris, France - Charles De Gaulle Airport (CDG)",0,2026-07-16 08:50:18,Cancelled
+1389-23358,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,238368,Kaur,amanpreet.k@solarsquare.in,2026-07-17,2026-07-19,NAGPUR ( NGP ),"Nashik, Maharashtra, India",0,2026-07-16 08:46:51,Cancelled
+0717-7177,717,VECTOR_INFORMATIK_INDIA_PVT_LTD,265492,P,Harsha.P@vector.com,2026-07-27,2026-07-28,"Bangalore, India (BLR)","Pune, India (PNQ)",0,2026-07-16 08:45:57,Cancelled
+1389-23357,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,238368,Kaur,amanpreet.k@solarsquare.in,2026-07-17,2026-07-19,"Nagpur, India (NAG)","Nasik, India (ISK)",0,2026-07-16 08:43:51,Cancelled
+1912-0610,1912,Reserve Bank Innovation Hub,257137, S Somannavar,deepaks@rbihub.in,2026-07-19,2026-07-20,,,0,2026-07-16 08:43:06,Cancelled
+1232-5303,1232,AGILITAS SPORTS PRIVATE LIMITED,222581,Krishnan,adithya.krishnan@agilitas.in,2026-07-19,2026-07-20,"Bangalore, India (BLR)","Mumbai, India (BOM)",0,2026-07-16 08:41:48,Cancelled
+2003-0141,2003,Samnan Chemicals Private Limited,268402,Venkataramanan,ravivenkat@samnanchem.com,2026-07-23,2026-07-23,"Pune, India (PNQ)","Vadodara, India (BDQ)",0,2026-07-16 08:38:29,Cancelled
+1860-2020,1860,NSPIRA,275261,Kumari,sumankumari.hr@narayanagroup.com,2026-07-27,2026-07-29,"Chandigarh, India (IXC)","Hyderabad, India (HYD)",0,2026-07-16 08:36:41,Cancelled
+1642-5503,1642,X,245460,Park,wpark@x.ai,2026-09-30,2026-10-04,"Miami, US (MIA)","Miami, US (MIA)",0,2026-07-16 08:31:51,Cancelled
+1860-2019,1860,NSPIRA,275261,Kumari,sumankumari.hr@narayanagroup.com,2026-07-27,2026-07-30,"Chandigarh, India (IXC)","Hyderabad, India (HYD)",0,2026-07-16 08:31:47,Cancelled
+1344-13753,1344,Thyssenkrupp,244065,Kirtane,abhimanyu.kirtane.external@tkil.com,2026-07-18,2026-07-18,"Nagpur, India (NAG)","Jodhpur, India (JDH)",0,2026-07-16 08:21:55,Cancelled
+1334-9260,1334,HIMALAYA WELLNESS COMPANY,258962,Poojari,vidya.poojari@himalayawellness.com,2026-07-20,2026-07-20,"Bangalore, India (BLR)","Chandigarh, India (IXC)",0,2026-07-16 08:19:23,Cancelled
+1838-1604,1838,AS TEST,244241,Koblin,as_test_travel@itilite.com,2026-09-18,2026-09-19,,,0,2026-07-16 08:15:52,Cancelled
+1558-5848,1558,QA_AUTOMATION,189004,Koblin,qa_automation@itilite.com,2026-09-11,2026-09-11,"Bangalore, India (BLR)","Mumbai, India (BOM)",0,2026-07-16 08:15:08,Cancelled
+0709-15880,709,INDIGRID,230784,Singhania,abhisek.singhania@energrid.in,2026-07-20,2026-07-21,"Mumbai, India (BOM)","Lucknow, India (LKO)",0,2026-07-16 08:12:25,Cancelled
+1449-0941,1449,NEOS KOSMOS TECHNOLOGIES PRIVATE LIMITED,262815,NS,sujith@mesaschool.co,2026-07-20,2026-07-20,"New Delhi, India (DEL)","Surat, India (STV)",0,2026-07-16 08:09:10,Cancelled
+1841-0131,1841,TEST_FLIGHT_SABRE,245216,en,test_flight_sabre@itilite.com,2026-07-30,2026-07-30,"Las Vegas, US (LAS)","Los Angeles, US (LAX)",0,2026-07-16 08:09:09,Cancelled
+1653-0079,1653,TEST_FLIGHT_TRAVELPORTUS,222650,adm,test_flight_travelportus@itilite.com,2026-07-30,2026-07-30,"Las Vegas, US (LAS)","Los Angeles, US (LAX)",0,2026-07-16 08:07:52,Cancelled
+1753-1029,1753,CURE International,234357,Hodges,andrew.hodges@cureinternational.org,2026-08-26,2026-08-29,"Bulawayo, Zimbabwe (BUQ)","Mombasa, Kenya (MBA)",0,2026-07-16 08:07:37,Cancelled
+1696-9615,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-09-15,2026-09-15,"Dulles, VA, US - Washington Dulles Intl Airport (IAD)","Boston, US (BOS)",0,2026-07-16 08:05:34,Cancelled
+1642-5502,1642,X,269311,Mikula,mmikula@x.ai,2026-07-16,2026-07-18,,,0,2026-07-16 08:00:23,Cancelled
+1880-0867,1880,Ayr Energy,280177,Nair,ajay.nair@ayr.energy,2026-07-21,2026-07-23,,,0,2026-07-16 08:00:11,Cancelled
+2022-0142,2022,Elite365 Travel Division,280004,Etheridge,acetheridge24@gmail.com,2026-07-19,2026-07-23,"Spokane, US (GEG)","Dallas, US -  All Airports (DFW)",0,2026-07-16 07:58:36,Cancelled
+1880-0866,1880,Ayr Energy,280177,Nair,ajay.nair@ayr.energy,2026-07-20,2026-07-20,"Hyderabad, India (HYD)","Mumbai, India (BOM)",0,2026-07-16 07:57:13,Cancelled
+0553-8339,553,PERFIOS,136992,M,anuradha.m@perfios.com,2026-08-19,2026-08-20,"Bangalore, India (BLR)","Mumbai, India (BOM)",0,2026-07-16 07:53:31,Cancelled
+0578-7698,578,NORDEX,65921,Kumar,Ext_skumar1@nordex-online.com,2026-09-01,2026-09-01,"Bangalore, India (BLR)","Chennai, India (MAA)",0,2026-07-16 07:51:47,Cancelled
+2022-0140,2022,Elite365 Travel Division,280004,Etheridge,acetheridge24@gmail.com,2026-07-19,2026-07-23,,,0,2026-07-16 07:48:48,Cancelled
+1389-23355,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,279914,GUPTA,pawan.g@solarsquare.in,2026-07-27,2026-08-01,"Mumbai, India (BOM)","New Delhi, India (DEL)",0,2026-07-16 07:47:57,Cancelled
+2022-0139,2022,Elite365 Travel Division,280004,Etheridge,acetheridge24@gmail.com,2026-07-18,2026-07-23,"Spokane, US (GEG)","Dallas, US -  All Airports (DFW)",0,2026-07-16 07:45:15,Cancelled
+2022-0138,2022,Elite365 Travel Division,280004,Etheridge,acetheridge24@gmail.com,2026-07-19,2026-07-19,"Spokane, US (GEG)","Dallas Love Field Airport, US (DAL)",0,2026-07-16 07:44:21,Cancelled
+2022-0137,2022,Elite365 Travel Division,280004,Etheridge,acetheridge24@gmail.com,2026-07-19,2026-07-23,"Spokane, US (GEG)","Dallas Love Field Airport, US (DAL)",0,2026-07-16 07:43:12,Cancelled
+2022-0136,2022,Elite365 Travel Division,280004,Etheridge,acetheridge24@gmail.com,2026-07-18,2026-07-23,"Spokane, US (GEG)","Dallas Love Field Airport, US (DAL)",0,2026-07-16 07:42:24,Cancelled
+1389-23354,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,251668,Malviya,pranay.malviya@solarsquare.in,2026-07-20,2026-07-22,"Bangalore, India (BLR)","Mumbai, India (BOM)",0,2026-07-16 07:34:30,Cancelled
+2022-0135,2022,Elite365 Travel Division,280004,Etheridge,acetheridge24@gmail.com,2026-07-19,2026-07-23,"Spokane, US (GEG)","Dallas, US -  All Airports (DFW)",0,2026-07-16 07:32:50,Cancelled
+0811-20166,811,DECATHLON SPORTS INDIA,262525,Bhatnagar,avichal.bhatnagar@decathlon.com,2026-08-20,2026-08-20,"Bangalore, India (BLR)","Paris, France - Charles De Gaulle Airport (CDG)",0,2026-07-16 07:27:44,Cancelled
+1981-0596,1981,test_Product_Inc,272081,Nagar,aayushi-prod-test@itilite.com,2026-08-26,2026-08-28,"New York City, NY, US - John F Kennedy Intl Airport (JFK)","Los Angeles, US (LAX)",0,2026-07-16 07:26:35,Cancelled
+1232-5302,1232,AGILITAS SPORTS PRIVATE LIMITED,241586,Banik,abhishek.banik@agilitas.in,2026-07-20,2026-07-21,"Kolkata, India (CCU)","Chennai, India (MAA)",0,2026-07-16 07:26:34,Cancelled
+0121-18160,121,ITILITE,256303,Nagar,Aayushi.Nagar@itilite.com,2026-08-24,2026-08-26,"New York City, NY, US - John F Kennedy Intl Airport (JFK)","Los Angeles, US (LAX)",0,2026-07-16 07:24:56,Cancelled
+1880-0865,1880,Ayr Energy,249777,travel ayr,travel@ayr.energy,2026-07-31,2026-08-10,"New Delhi, India (DEL)","San Francisco, US (SFO)",0,2026-07-16 07:23:49,Cancelled
+1232-5301,1232,AGILITAS SPORTS PRIVATE LIMITED,241586,Banik,abhishek.banik@agilitas.in,2026-07-21,2026-07-22,"Kolkata, India (CCU)","Chennai, India (MAA)",0,2026-07-16 07:23:00,Cancelled
+0811-20165,811,DECATHLON SPORTS INDIA,265514,MUNUSAMY,iyappan.munusamy@decathlon.com,2026-07-16,2026-07-17,,,0,2026-07-16 07:22:57,Cancelled
+1912-0605,1912,Reserve Bank Innovation Hub,257139,Belagodu,swethabelagodu@rbihub.in,2026-07-19,2026-07-20,,,0,2026-07-16 07:21:06,Cancelled
+1912-0609,1912,Reserve Bank Innovation Hub,257137, S Somannavar,deepaks@rbihub.in,2026-07-19,2026-07-20,,,0,2026-07-16 07:18:29,Cancelled
+1269-2732,1269,Vivish Technologies Private Limited,166800,Pathak,kritika.p@mygate.in,2026-07-18,2026-07-21,"Mumbai, India (BOM)","Bangalore, India (BLR)",0,2026-07-16 07:14:18,Cancelled
+0888-2378,888,Suntec,142769,Team,manjuvp@suntecgroup.com,2026-07-26,2026-07-29,,,0,2026-07-16 07:01:08,Cancelled
+1912-0606,1912,Reserve Bank Innovation Hub,257137, S Somannavar,deepaks@rbihub.in,2026-07-19,2026-07-20,,,0,2026-07-16 06:58:31,Cancelled
+2034-0049,2034,test_pod_hotel_prod,273044,Bhukya,laxman_prod_test@itilite.com,2026-08-27,2026-08-28,,,0,2026-07-16 06:57:53,Cancelled
+0527-18776,527,RPSG,269131,Deshmukh,prasad.deshmukh@rpsg.in,2026-07-20,2026-07-24,,,0,2026-07-16 06:57:43,Cancelled
+2076-0001,2076,Litmus7 Systems Consulting Inc,280173,Account,litmus7@itilite.com,2026-07-20,2026-07-21,"San Francisco, US (SFO)","Boston, US (BOS)",0,2026-07-16 06:50:03,Cancelled
+1334-9259,1334,HIMALAYA WELLNESS COMPANY,231662,Inturi,Likitha.inturi@himalayawellness.com,2026-07-21,2026-07-24,"Bangalore, India (BLR)","Chandigarh, India (IXC)",0,2026-07-16 06:42:46,Cancelled
+1334-9258,1334,HIMALAYA WELLNESS COMPANY,176014,Buragohain,julie.buragohain@himalayawellness.com,2026-07-16,2026-07-17,,,0,2026-07-16 06:37:35,Cancelled
+1838-1603,1838,AS TEST,244241,Koblin,as_test_travel@itilite.com,2026-09-19,2026-09-20,,,0,2026-07-16 06:36:29,Cancelled
+1558-5847,1558,QA_AUTOMATION,189004,Koblin,qa_automation@itilite.com,2026-09-11,2026-09-11,"Bangalore, India (BLR)","Mumbai, India (BOM)",0,2026-07-16 06:33:33,Cancelled
+1642-5285,1642,X,276791,Karim,arshadk@x.ai,2026-09-14,2026-09-18,"Tokyo, Japan - All Airports (TYO)","Austin, US (AUS)",0,2026-07-16 06:30:52,Cancelled
+1389-23352,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,181218,Ansari,firoz.a@solarsquare.in,2026-07-21,2026-07-24,"Pune, India (PNQ)","New Delhi, India (DEL)",0,2026-07-16 06:30:02,Cancelled
+1389-23353,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,280140,Singh,rudra.s@solarsquare.in,2026-07-18,2026-07-20,,,0,2026-07-16 06:29:13,Cancelled
+1696-9613,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-09-15,2026-09-15,"Denver, US (DEN)","Los Angeles, US (LAX)",0,2026-07-16 06:26:06,Cancelled
+0527-18774,527,RPSG,245756,Bade,prakash.bade@rpsg.in,2026-07-29,2026-07-31,"Mumbai, India (BOM)","Kanpur, India (KNU)",0,2026-07-16 06:25:05,Cancelled
+0553-8337,553,PERFIOS,136708,Bhat,chaitra.b@perfios.com,2026-07-24,2026-07-24,"Bangalore, India (BLR)","Mumbai, India (BOM)",0,2026-07-16 06:23:37,Cancelled
+1912-0604,1912,Reserve Bank Innovation Hub,257137, S Somannavar,deepaks@rbihub.in,2026-07-20,2026-07-20,"Mumbai, India (BOM)","Bangalore, India (BLR)",0,2026-07-16 06:22:43,Cancelled
+1924-0041,1924,Bodega Taqueria y Tequila,262508,Gomez,vgomez@bodegataqueria.com,2026-07-18,2026-07-30,"Fort Lauderdale, FL, US - Hollywood Intl Airport (FLL)","Chicago, IL, US - OHare Intl Airport (ORD)",0,2026-07-16 06:22:42,Cancelled
+0527-18773,527,RPSG,117983,Seksaria,jay.seksaria@rpsg.in,2026-07-20,2026-07-21,,,0,2026-07-16 06:22:30,Cancelled
+1232-5298,1232,AGILITAS SPORTS PRIVATE LIMITED,235718,Pal,susobhan.pal@agilitas.in,2026-07-21,2026-07-22,,,0,2026-07-16 06:18:45,Cancelled
+1850-1767,1850,Fortis Construction Inc,257877,Hamaker,Sarah.Hamaker@fortisconstruction.com,2026-08-03,2026-08-05,"Portland, OR, US - Portland Intl Airport (PDX)","Denver, US (DEN)",0,2026-07-16 06:16:41,Cancelled
+0709-15882,709,INDIGRID,109234,Kuity,soumendu.kuity@indigrid.com,2026-07-20,2026-07-20,GUWAHATI ( GHY ),Naharlagun,0,2026-07-16 06:16:01,Cancelled
+0597-43661,597,PERSONAL_BOOKINGS,163393,Gurung,deepika.gurung@agilitas.in,2026-07-24,2026-07-26,"Bangalore, India (BLR)","New Delhi, India (DEL)",0,2026-07-16 06:05:21,Cancelled
+1662-0555,1662,ZEDEDA Germany GmbH,223143,Singh,zededa.europe@itilite.com,2026-07-25,2026-07-30,"Amsterdam, Netherlands (AMS)","San Francisco, US (SFO)",0,2026-07-16 06:01:47,Cancelled
+0553-8336,553,PERFIOS,187222,Selvaraj,raja.selvaraj@perfios.com,2026-08-19,2026-08-20,"Bangalore, India (BLR)","Mumbai, India (BOM)",0,2026-07-16 05:56:29,Cancelled
+1851-1416,1851,RSB Transmissions Ltd,249472,Kulkarni,bhagyashri.kulkarni@rsbglobal.com,2026-07-17,2026-07-17,"Mumbai, India (BOM)","Ranchi, India (IXR)",0,2026-07-16 05:56:02,Cancelled
+1860-2018,1860,NSPIRA,262758,Shaikh,ekc.punjabrnd@narayanagroup.com,2026-07-22,2026-07-22,"Hyderabad, India (HYD)","Chandigarh, India (IXC)",0,2026-07-16 05:52:47,Cancelled
+2036-0084,2036,Teachers First LLC,280143,Kayan,radhika@toddleapp.com,2026-11-06,2026-11-14,"Hong Kong, China (HKG)","Ahmedabad, India (AMD)",0,2026-07-16 05:39:10,Cancelled
+1389-23351,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,280140,Singh,rudra.s@solarsquare.in,2026-07-17,2026-07-17,"Indore, India (IDR)","Ahmedabad, India (AMD)",0,2026-07-16 05:34:26,Cancelled
+1990-0179,1990,Infogain,278032,Chahal,virender.chahal@tenarai.com,2026-10-18,2026-11-01,"San Diego, US (SAN)","New Delhi, India (DEL)",0,2026-07-16 05:33:23,Cancelled
+1990-0106,1990,Infogain,278032,Chahal,virender.chahal@tenarai.com,2026-10-18,2026-11-01,"San Diego, US (SAN)","New Delhi, India (DEL)",0,2026-07-16 05:31:22,Cancelled
+1912-0602,1912,Reserve Bank Innovation Hub,278292,Bharambe,rupeshbharambe@rbihub.in,2026-07-21,2026-07-21,"Mumbai, India (BOM)","Bangalore, India (BLR)",0,2026-07-16 05:27:27,Cancelled
+1727-2862,1727,Molbio Diagnostics,254406,Thumbundansuk,sucheera.thumbundansuk@molbiodiagnostics.com,2026-07-19,2026-07-23,,,0,2026-07-16 05:26:27,Cancelled
+1880-0863,1880,Ayr Energy,249764,Takallapalli,yashashvi@ayr.energy,2026-07-17,2026-07-17,"Prayagraj, India (IXD)","Mumbai, India (BOM)",0,2026-07-16 05:25:03,Cancelled
+1389-23350,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,280140,Singh,rudra.s@solarsquare.in,2026-07-18,2026-07-20,,,0,2026-07-16 05:24:29,Cancelled
+1880-0862,1880,Ayr Energy,249763,Shankar,rakesh@ayr.energy,2026-07-17,2026-07-17,"Lucknow, India (LKO)","Chennai, India (MAA)",0,2026-07-16 05:24:06,Cancelled
+1880-0861,1880,Ayr Energy,249764,Takallapalli,yashashvi@ayr.energy,2026-07-17,2026-07-17,"Lucknow, India (LKO)","Hyderabad, India (HYD)",0,2026-07-16 05:23:02,Cancelled
+1389-23349,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,280140,Singh,rudra.s@solarsquare.in,2026-07-18,2026-07-20,,,0,2026-07-16 05:21:05,Cancelled
+0450-1798,450,SIMPLILEARN,194149,Anbazhagan,balaji.a@simplilearn.net,2026-07-22,2026-07-22,"Chennai, India (MAA)","Bangalore, India (BLR)",0,2026-07-16 05:17:39,Cancelled
+1389-23348,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,280140,Singh,rudra.s@solarsquare.in,2026-07-18,2026-07-20,,,0,2026-07-16 05:16:40,Cancelled
+1860-2017,1860,NSPIRA,260774,MALLAPURAM,kirankumar.m@narayanagroup.com,2026-07-23,2026-07-25,"Hyderabad, India (HYD)","Jaipur, India (JAI)",0,2026-07-16 05:12:00,Cancelled
+0717-7175,717,VECTOR_INFORMATIK_INDIA_PVT_LTD,107904,RK,Naveen.Krishnappa@vector.com,2026-07-21,2026-07-25,"Bangalore, India (BLR)","Pune, India (PNQ)",0,2026-07-16 05:08:31,Cancelled
+1389-23347,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,280140,Singh,rudra.s@solarsquare.in,2026-07-18,2026-07-20,,,0,2026-07-16 05:06:54,Cancelled
+1924-0038,1924,Bodega Taqueria y Tequila,262508,Gomez,vgomez@bodegataqueria.com,2026-07-18,2026-07-30,"Fort Lauderdale, FL, US - Hollywood Intl Airport (FLL)","Chicago, IL, US - All Airports (CHI)",0,2026-07-16 05:06:47,Cancelled
+1696-9611,1696,Production Dashboard Test,264290,Mertie Kub,prod_db_test_edit@itilite.com,2026-10-21,2026-10-21,"Las Vegas, US (LAS)","Denver, US (DEN)",0,2026-07-16 05:01:16,Cancelled
+0811-20147,811,DECATHLON SPORTS INDIA,137591,Fernandes,richcil.fernandes@decathlon.com,2026-07-18,2026-07-20,,,0,2026-07-16 04:58:58,Cancelled
+1389-23345,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,280140,Singh,rudra.s@solarsquare.in,2026-07-18,2026-07-20,,,0,2026-07-16 04:57:28,Cancelled
+1389-23344,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,245292,Bhagwat,abhijeet.r@solarsquare.in,2026-07-19,2026-07-24,,,0,2026-07-16 04:54:43,Cancelled
+1696-9610,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-09-24,2026-09-24,"Dulles, VA, US - Washington Dulles Intl Airport (IAD)","Boston, US (BOS)",0,2026-07-16 04:50:19,Cancelled
+1696-9609,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-07-16,2026-07-17,,,0,2026-07-16 04:44:42,Cancelled
+1696-9608,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-07-16,2026-07-16,"Boston, US (BOS)","Houston, TX, US - George Bush Intercontinental Airport (IAH)",0,2026-07-16 04:42:33,Cancelled
+1662-0554,1662,ZEDEDA Germany GmbH,234452,Alloul,mo@zededa.com,2026-08-11,2026-08-12,"London, UK - Heathrow Airport (LHR)","Brussels, Belgium (BRU)",0,2026-07-16 04:42:12,Cancelled
+1696-9607,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-09-22,2026-09-23,,,0,2026-07-16 04:40:20,Cancelled
+1696-9606,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-08-15,2026-08-16,"Las Vegas, US (LAS)","Denver, US (DEN)",0,2026-07-16 04:37:04,Cancelled
+1696-9605,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-09-19,2026-09-20,"Los Angeles, US (LAX)","New York City, NY, US - All Airports (NYC)",0,2026-07-16 04:35:00,Cancelled
+1696-9604,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-09-22,2026-09-23,,,0,2026-07-16 04:32:20,Cancelled
+1696-9603,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-09-21,2026-10-18,"Los Angeles, US (LAX)","Boston, US (BOS)",0,2026-07-16 04:28:31,Cancelled
+0717-7174,717,VECTOR_INFORMATIK_INDIA_PVT_LTD,107904,RK,Naveen.Krishnappa@vector.com,2026-07-21,2026-07-25,"Bangalore, India (BLR)","Pune, India (PNQ)",0,2026-07-16 04:26:04,Cancelled
+1388-7943,1388,BZI,260748,Carabajal,Guillermocarabajal70@gmail.com,2026-07-17,2026-07-18,,,0,2026-07-16 04:25:24,Cancelled
+1159-1992,1159,ITILITE Inc,254464,Gaglani,parth-us@itilite.com,2026-09-22,2026-09-25,"Las Vegas, US (LAS)","San Diego, CA, US - Naval Air Station North Island (NZY)",0,2026-07-16 04:22:20,Cancelled
+1842-0641,1842,Sabre Flight,245217,Koblin,test_sabre_flight@itilite.com,2026-09-20,2026-09-20,"Los Angeles, US (LAX)","Las Vegas, US (LAS)",0,2026-07-16 04:19:38,Cancelled
+1696-9602,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-10-15,2026-10-15,"Dulles, VA, US - Washington Dulles Intl Airport (IAD)","Boston, US (BOS)",0,2026-07-16 04:14:02,Cancelled
+2036-0083,2036,Teachers First LLC,280141,Morgan,nick@toddleapp.com,2026-07-30,2026-07-31,,,0,2026-07-16 04:11:10,Cancelled
+0811-20161,811,DECATHLON SPORTS INDIA,137591,Fernandes,richcil.fernandes@decathlon.com,2026-07-18,2026-07-20,,,0,2026-07-16 04:10:56,Cancelled
+1753-1028,1753,CURE International,234365,Terblanche,ewan.terblanche@cureinternational.org,2026-07-28,2026-07-31,"Mauritius, Mauritius (MRU)","Cape Town, South Africa (CPT)",0,2026-07-16 04:09:59,Cancelled
+2036-0082,2036,Teachers First LLC,280141,Morgan,nick@toddleapp.com,2026-07-29,2026-07-30,,,0,2026-07-16 04:05:12,Cancelled
+1696-9600,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-09-19,2026-09-20,,,0,2026-07-16 04:01:52,Cancelled
+1696-9599,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-09-02,2026-09-03,,,0,2026-07-16 03:53:37,Cancelled
+0597-43660,597,PERSONAL_BOOKINGS,195131,ANJINAPPA,mp10051943@muthoot.com,2026-07-16,2026-07-17,,,0,2026-07-16 03:53:17,Cancelled
+1389-23343,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,186754,Arif,hassan.a@solarsquare.in,2026-07-16,2026-07-17,,,0,2026-07-16 03:51:28,Cancelled
+1924-0040,1924,Bodega Taqueria y Tequila,262508,Gomez,vgomez@bodegataqueria.com,2026-07-18,2026-07-30,"Fort Lauderdale, FL, US - Hollywood Intl Airport (FLL)","Chicago, IL, US - All Airports (CHI)",0,2026-07-16 03:50:25,Cancelled
+1696-9598,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-09-02,2026-09-03,,,0,2026-07-16 03:39:04,Cancelled
+1696-9597,1696,Production Dashboard Test,227799,Koblin,prod_dashboard_test@itilite.com,2026-09-02,2026-09-03,,,0,2026-07-16 03:32:17,Cancelled
+1389-23341,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,229164,Tayal,gaurav.tayal@solarsquare.in,2026-07-18,2026-07-18,"Navi Mumbai, India (NMI)","New Delhi, India (DEL)",0,2026-07-16 03:16:23,Cancelled
+1389-23340,1389,SOLARSQUARE ENERGY PRIVATE LIMITED,229164,Tayal,gaurav.tayal@solarsquare.in,2026-07-18,2026-07-18,"Mumbai, India (BOM)","New Delhi, India (DEL)",0,2026-07-16 03:09:34,Cancelled
+1536-0633,1536,ELMEASURE INDIA,245103,RAPPAI,sareena@elmeasure.com,2026-07-19,2026-07-19,"Bangalore, India (BLR)","Vishakapatnam, India (VTZ)",0,2026-07-16 03:02:50,Cancelled
+1990-0193,1990,Infogain,277562,Edayath Thilakan,libin.et@tenarai.com,2026-07-26,2026-08-09,,,0,2026-07-16 02:32:14,Cancelled
+2003-0140,2003,Samnan Chemicals Private Limited,268434,Purkar,tejas.purkar@samnanchem.com,2026-07-21,2026-07-23,,,0,2026-07-16 02:28:42,Cancelled
+2003-0139,2003,Samnan Chemicals Private Limited,268434,Purkar,tejas.purkar@samnanchem.com,2026-07-16,2026-07-17,,,0,2026-07-16 02:25:56,Cancelled
+0553-8335,553,PERFIOS,178796,Ramaiyah,mahendra.r@perfios.com,2026-07-24,2026-07-24,"Jakarta, Indonesia (CGK)","Kuala Lumpur, Malaysia (KUL)",0,2026-07-16 02:25:37,Cancelled
+2036-0081,2036,Teachers First LLC,280044,Shea,melissa@toddleapp.com,2026-08-10,2026-08-14,"Gold Coast, Australia (OOL)","Perth, Australia (PER)",0,2026-07-16 02:22:47,Cancelled
+1990-0192,1990,Infogain,277938,Manickam,srinivasan.m@tenarai.com,2026-07-19,2026-07-21,"Chennai, India (MAA)","Bangalore, India (BLR)",0,2026-07-16 02:22:02,Cancelled
+0553-8334,553,PERFIOS,178796,Ramaiyah,mahendra.r@perfios.com,2026-07-23,2026-07-23,"Kuala Lumpur, Malaysia (KUL)","Jakarta, Indonesia (CGK)",0,2026-07-16 02:19:05,Cancelled
+2036-0079,2036,Teachers First LLC,280141,Morgan,nick@toddleapp.com,2026-07-27,2026-07-29,,,0,2026-07-16 02:13:27,Cancelled
+2022-0133,2022,Elite365 Travel Division,280005,Polk,polkm26@yahoo.com,2026-07-19,2026-07-22,,,0,2026-07-16 02:07:15,Cancelled
+2022-0132,2022,Elite365 Travel Division,280005,Polk,polkm26@yahoo.com,2026-07-19,2026-07-23,,,0,2026-07-16 02:04:58,Cancelled
+1245-9115,1245,Herzing University,179092,Ebert,bebert@herzing.edu,2026-10-07,2026-10-11,,,0,2026-07-16 01:58:50,Cancelled
+0527-18770,527,RPSG,160618, Ratan,bhavdeep.ratan@rpsg.in,2026-07-24,2026-07-24,"Bangalore, India (BLR)","Kolkata, India (CCU)",0,2026-07-16 01:37:13,Cancelled
+1989-0915,1989,UNITED MACHINING SOUTH EAST ASIA PTE LTD,265684,Kankhare,kiran.kankhare@georgfischer.com,2026-07-17,2026-07-17,"Chennai, India (MAA)","Pune, India (PNQ)",0,2026-07-16 01:36:42,Cancelled
+0597-43659,597,PERSONAL_BOOKINGS,252239,Fitzgerald,kfitzgerald@x.ai,2026-08-20,2026-08-23,"Memphis, US (MEM)","Las Vegas, US (LAS)",0,2026-07-16 01:34:26,Cancelled
+1989-0914,1989,UNITED MACHINING SOUTH EAST ASIA PTE LTD,265684,Kankhare,kiran.kankhare@georgfischer.com,2026-07-16,2026-07-16,"Chennai, India (MAA)","Pune, India (PNQ)",0,2026-07-16 01:27:54,Cancelled
+0527-18769,527,RPSG,160618, Ratan,bhavdeep.ratan@rpsg.in,2026-07-25,2026-07-25,"Bangalore, India (BLR)","Kolkata, India (CCU)",0,2026-07-16 01:21:07,Cancelled
+0597-43658,597,PERSONAL_BOOKINGS,260028,Rosa,greg@turastec.com,2026-10-31,2026-11-14,"Destin-Fort Walton Beach Airport, FL, US","Guam, Guam (GUM)",0,2026-07-16 01:19:10,Cancelled
+0597-43657,597,PERSONAL_BOOKINGS,180397,Cannon,bears6208@gmail.com,2026-08-27,2026-09-02,"Charleston, SC, US - Charleston Intl Airport (CHS)","San Jose, Costa Rica (SJO)",0,2026-07-16 01:10:22,Cancelled
+1388-7942,1388,BZI,238403,osuna,michaelosuna@bzi.com,2026-08-13,2026-08-16,"Dulles, VA, US - Washington Dulles Intl Airport (IAD)","Miami, US (MIA)",0,2026-07-16 01:04:25,Cancelled
+1990-0190,1990,Infogain,277182,Purohit,aniruddh.purohit@tenarai.com,2026-08-03,2026-08-07,"San Francisco, US (SFO)","Columbus, OH, US - Port Columbus Intl Airport (CMH)",0,2026-07-16 00:53:05,Cancelled
+0121-18159,121,ITILITE,244078,Atri,pranshu.atri@itilite.com,2026-07-27,2026-07-28,"New Delhi, India (DEL)","Bangalore, India (BLR)",0,2026-07-16 00:48:22,Cancelled
+1642-5500,1642,X,261553,Robertson,irobertson@x.ai,2026-07-17,2026-07-17,"San Francisco, US (SFO)","Raleigh-Durham, US (RDU)",0,2026-07-16 00:24:02,Cancelled
+1642-5499,1642,X,261553,Robertson,irobertson@x.ai,2026-07-17,2026-07-17,"San Francisco, US (SFO)","Raleigh-Durham, US (RDU)",0,2026-07-16 00:20:07,Cancelled
+1990-0189,1990,Infogain,277182,Purohit,aniruddh.purohit@tenarai.com,2026-08-03,2026-08-07,"Chicago, IL, US - All Airports (CHI)","San Francisco, US (SFO)",0,2026-07-16 00:12:34,Cancelled

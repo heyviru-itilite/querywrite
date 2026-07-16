@@ -1,0 +1,26 @@
+[
+  {
+    "datasource_id": 3,
+    "left_table": "financials.lc_financial_report",
+    "right_table": "financials.lc_travel_details",
+    "condition": "lc_travel_details.seqNumber = lc_financial_report.seqNumber",
+    "cardinality": "one-to-one expected at transaction grain",
+    "risk": "Check duplicate seqNumber values before certifying transaction-level totals."
+  },
+  {
+    "datasource_id": 3,
+    "left_table": "financials.lc_financial_report",
+    "right_table": "booking_data",
+    "condition": "booking_data.booking_id = lc_financial_report.bookingId AND booking_data.client_id = lc_financial_report.companyId",
+    "cardinality": "many-to-many risk: booking_data can contain multiple traveler/person rows for one booking_id",
+    "risk": "Never join booking_data on trip_id. Even booking_id + client_id can fan out financial rows; live case BZI6 matched 28 booking_data rows and inflated 6 nights/$1,682.03 to 168 nights/$47,096.84. Pre-aggregate or SELECT DISTINCT one row per booking before joining, and measure row count and amount before/after."
+  },
+  {
+    "datasource_id": 3,
+    "left_table": "booking_data",
+    "right_table": "booking_accomodation",
+    "condition": "booking_accomodation.booking_id = booking_data.booking_id",
+    "cardinality": "one booking to one accommodation expected for hotel bookings",
+    "risk": "The production table name uses the spelling booking_accomodation. Check duplicates by booking_id."
+  }
+]

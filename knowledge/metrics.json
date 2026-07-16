@@ -1,0 +1,82 @@
+[
+  {
+    "id": "weekly_modification_sbt",
+    "name": "Weekly Modification SBT Trend",
+    "description": "Weekly trend of booking changes or reschedules completed self-service without manual support intervention.",
+    "grain": "one row per week and travel vertical, plus an overall row per week",
+    "datasource_id": 4,
+    "dimensions": ["week_start", "travel_vertical"],
+    "measures": ["modified_legs", "self_service_modified_legs", "modification_sbt_percentage"],
+    "default_rules": {
+      "transaction_scope": "rescheduled Flight Booking, Hotel Booking, and Car Booking legs",
+      "sbt_rule": "created_by equals traveler username, bookingqueue@itilite.com, or automated cancel staff",
+      "week_definition": "Monday through Sunday, represented by week_start",
+      "date_basis": "transaction_data.date_of_trans",
+      "currency": "USD clients"
+    },
+    "ambiguities_requiring_resolution": [],
+    "tables": [
+      "booking_data",
+      "transaction_data",
+      "trip",
+      "staff",
+      "client"
+    ],
+    "baseline_query_ids": [],
+    "template": "weekly_modification_sbt.sql",
+    "tags": ["self serve", "self-service", "changes", "modification", "reschedule", "sbt", "weekly", "trend"]
+  },
+  {
+    "id": "hotel_contract_negotiation_opportunity",
+    "name": "Hotel Contract Negotiation Opportunity",
+    "description": "Potential savings from negotiating property-level rates where a client repeatedly books a hotel without a contracted rate.",
+    "grain": "one row per normalized city and hotel property",
+    "datasource_id": 3,
+    "dimensions": ["city", "property"],
+    "measures": ["non_contracted_bookings", "non_contracted_nights", "non_contracted_spend", "potential_savings"],
+    "default_rules": {
+      "minimum_nights": 15,
+      "savings_rate": 0.05,
+      "exclude_cancelled": true,
+      "currency": "client native currency; USD only when the client scope is Propel[US]"
+    },
+    "ambiguities_requiring_resolution": [
+      "property versus hotel chain",
+      "booking transaction date versus check-in date",
+      "whether any historical contracted use disqualifies the property",
+      "treatment of reissues, reversals, and partially cancelled bookings"
+    ],
+    "tables": [
+      "financials.lc_financial_report",
+      "financials.lc_travel_details",
+      "booking_data",
+      "booking_accomodation"
+    ],
+    "baseline_query_ids": [5376],
+    "tags": ["hotel", "contract", "negotiation", "opportunity", "savings", "property", "nights"]
+  },
+  {
+    "id": "hotel_spend",
+    "name": "Hotel Spend",
+    "description": "Hotel booking spend for a client and period using the insights-site methodology.",
+    "grain": "monthly or booking level depending on output",
+    "datasource_id": 4,
+    "dimensions": ["month", "property", "city"],
+    "measures": ["hotel_bookings", "room_nights", "total_hotel_spend", "average_rate_per_night"],
+    "tables": ["financial_dashboard.dashboard_avg_hotel_cost", "financials.lc_financial_report"],
+    "baseline_query_ids": [5137],
+    "tags": ["hotel", "spend", "bookings", "nights", "average rate"]
+  },
+  {
+    "id": "ach_transfer_volume",
+    "name": "ACH Transfer Volume",
+    "description": "ACH payout transfer counts and amounts by time period and status.",
+    "grain": "time period and transfer status",
+    "datasource_id": 3,
+    "dimensions": ["period", "status"],
+    "measures": ["transfer_count", "transfer_amount"],
+    "tables": [],
+    "baseline_query_ids": [],
+    "tags": ["ach", "payout", "transfer", "volume", "status"]
+  }
+]

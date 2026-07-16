@@ -1,0 +1,14 @@
+{
+  "task": "hotel-contract-blind-smoke",
+  "created_at": "2026-07-16T07:51:11+00:00",
+  "state": "retrieved",
+  "request_sha256": "0af4062a3ccfd37a3e9268e611f87fbec4a2bde56d0571c5c7ca3f4d4d99a5d6",
+  "excluded_query_ids": [
+    5376
+  ],
+  "artifacts": [
+    "request.md",
+    "spec.json",
+    "context.json"
+  ]
+}

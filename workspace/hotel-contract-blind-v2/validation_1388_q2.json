@@ -1,0 +1,23 @@
+{
+  "artifact": "C:\\Users\\Virendra.Santosh\\Desktop\\Propel\\data_analyst_agent\\workspace\\hotel-contract-blind-v2\\result_1388_q2.csv",
+  "sha256": "f2770dfbf26e57dc50a7dbeeca2b84b71a0300f3763e18dac2517c108ab743b9",
+  "row_count": 0,
+  "columns": [
+    "Recommended Property to Negotiate",
+    "City",
+    "Non-Contracted Bookings",
+    "Total Non-Contracted Nights",
+    "Total Non-Contracted Spend (USD)",
+    "Potential Savings (USD)"
+  ],
+  "checks": {
+    "required_columns": true,
+    "unique_city_property_grain": true,
+    "minimum_nights": true,
+    "positive_values": true,
+    "savings_formula": true
+  },
+  "errors": [],
+  "warnings": [],
+  "status": "pass"
+}

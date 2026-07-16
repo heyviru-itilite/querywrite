@@ -1,0 +1,427 @@
+{
+  "prompt": "For client 1388 from 2026-04-01 to 2026-06-30, identify non-contracted hotel properties by city with at least 15 room nights. Estimate potential contract negotiation savings as 5 percent of spend. Use booking transaction date, exclude cancellations and already contracted properties, return property, city, nights, spend and savings as a CSV.",
+  "retrieval": {
+    "tokens": [
+      "client",
+      "identify",
+      "non",
+      "contracted",
+      "hotel",
+      "properties",
+      "city",
+      "least",
+      "room",
+      "nights",
+      "estimate",
+      "potential",
+      "contract",
+      "negotiation",
+      "savings",
+      "percent",
+      "spend",
+      "booking",
+      "transaction",
+      "exclude",
+      "cancellations",
+      "already",
+      "contracted",
+      "properties",
+      "return",
+      "property",
+      "city",
+      "nights",
+      "spend",
+      "savings"
+    ],
+    "limits": {
+      "metrics": 3,
+      "queries": 3,
+      "tables": 6
+    },
+    "excluded_query_ids": [
+      5376
+    ]
+  },
+  "metrics": [
+    {
+      "id": "hotel_contract_negotiation_opportunity",
+      "name": "Hotel Contract Negotiation Opportunity",
+      "description": "Potential savings from negotiating property-level rates where a client repeatedly books a hotel without a contracted rate.",
+      "grain": "one row per normalized city and hotel property",
+      "datasource_id": 3,
+      "dimensions": [
+        "city",
+        "property"
+      ],
+      "measures": [
+        "non_contracted_nights",
+        "non_contracted_spend",
+        "potential_savings"
+      ],
+      "default_rules": {
+        "minimum_nights": 15,
+        "savings_rate": 0.05,
+        "exclude_cancelled": true,
+        "currency": "client native currency; USD only when the client scope is Propel[US]"
+      },
+      "ambiguities_requiring_resolution": [
+        "property versus hotel chain",
+        "booking transaction date versus check-in date",
+        "whether any historical contracted use disqualifies the property",
+        "treatment of reissues, reversals, and partially cancelled bookings"
+      ],
+      "tables": [
+        "financials.lc_financial_report",
+        "financials.lc_travel_details",
+        "booking_data",
+        "booking_accomodation"
+      ],
+      "baseline_query_ids": [],
+      "tags": [
+        "hotel",
+        "contract",
+        "negotiation",
+        "opportunity",
+        "savings",
+        "property",
+        "nights"
+      ],
+      "retrieval_score": 33.3786
+    },
+    {
+      "id": "hotel_spend",
+      "name": "Hotel Spend",
+      "description": "Hotel booking spend for a client and period using the insights-site methodology.",
+      "grain": "monthly or booking level depending on output",
+      "datasource_id": 4,
+      "dimensions": [
+        "month",
+        "property",
+        "city"
+      ],
+      "measures": [
+        "hotel_bookings",
+        "room_nights",
+        "total_hotel_spend",
+        "average_rate_per_night"
+      ],
+      "tables": [
+        "financial_dashboard.dashboard_avg_hotel_cost",
+        "financials.lc_financial_report"
+      ],
+      "baseline_query_ids": [
+        5137
+      ],
+      "tags": [
+        "hotel",
+        "spend",
+        "bookings",
+        "nights",
+        "average rate"
+      ],
+      "retrieval_score": 19.4164
+    }
+  ],
+  "tables": [
+    {
+      "datasource_id": 3,
+      "table": "financials.lc_travel_details",
+      "columns": [
+        "seqNumber",
+        "employeeName",
+        "companyId",
+        "origin",
+        "destination",
+        "airlinePnr",
+        "classOfTravel",
+        "airline",
+        "flightNo",
+        "ticket_number",
+        "departureDate",
+        "departureTime",
+        "checkInDate",
+        "checkOutDate",
+        "totalNights",
+        "property",
+        "city",
+        "transactionType",
+        "amount",
+        "dateModified",
+        "ratePerNight",
+        "typeOfTravel",
+        "onewayReturn",
+        "amountReceivedFromClient",
+        "cancellation_reschedule_charges",
+        "isPayByCard",
+        "payCardTransactionId",
+        "amountShowedToCustomer",
+        "payCardServiceCharge",
+        "payCardPgCharge",
+        "payCardAmountChargedToCustomer",
+        "payCardAmount",
+        "travellerEmail",
+        "tripCreatedDate",
+        "tripCreatorEmail",
+        "tripCreator",
+        "arrivalDate",
+        "arrivalTime",
+        "unusedCreditApplied",
+        "unusedCreditChangeFee",
+        "unusedCreditSourceBookingId",
+        "unusedCreditSourceTripId",
+        "ttr_sl_no",
+        "gseqnumber",
+        "id"
+      ],
+      "retrieval_score": 25.0794
+    },
+    {
+      "datasource_id": 3,
+      "table": "booking_accomodation",
+      "columns": [
+        "id",
+        "buid",
+        "booking_id",
+        "name",
+        "address",
+        "price_per_night",
+        "room_type",
+        "property",
+        "check_in_date",
+        "check_out_date",
+        "no_of_nights",
+        "booking_leg_id",
+        "invoice_id",
+        "gst_no",
+        "location",
+        "trip_type",
+        "created",
+        "updated",
+        "hotel_unique_id",
+        "account_code",
+        "inventory_type",
+        "reschedule_type"
+      ],
+      "retrieval_score": 21.6931
+    },
+    {
+      "datasource_id": 3,
+      "table": "booking_data",
+      "columns": [
+        "id",
+        "booking_id",
+        "trip_id",
+        "first_name",
+        "last_name",
+        "email_id",
+        "department",
+        "employee_id",
+        "person_index",
+        "is_travel",
+        "is_accomodation",
+        "is_cab",
+        "is_non_travel",
+        "client_id",
+        "parent_client_id",
+        "entity_id",
+        "cvwdm_id",
+        "is_pay_by_card",
+        "date_of_first_trans",
+        "reason_offline_book",
+        "is_reschedule",
+        "created_by",
+        "created",
+        "updated",
+        "all_trip_leg_id",
+        "all_trip_leg_uuid",
+        "is_reshop",
+        "guest_id",
+        "staff_id",
+        "client_contracted_code"
+      ],
+      "retrieval_score": 20
+    },
+    {
+      "datasource_id": 3,
+      "table": "financial_dashboard.dashboard_avg_hotel_cost",
+      "columns": [
+        "id",
+        "client_id",
+        "no_of_nights",
+        "total_amount",
+        "date_of_transaction",
+        "month",
+        "year",
+        "date_last_month",
+        "create_datetime",
+        "updated_datetime"
+      ],
+      "retrieval_score": 20
+    },
+    {
+      "datasource_id": 3,
+      "table": "financials.lc_financial_report",
+      "columns": [
+        "seqNumber",
+        "companyName",
+        "companyId",
+        "bookingId",
+        "employeeName",
+        "tripId",
+        "options",
+        "transactionType",
+        "total_transaction_amount",
+        "service_fees",
+        "gst_on_service_fees",
+        "tds_on_service_fees",
+        "net_service_fees",
+        "amount",
+        "gst",
+        "il_discount",
+        "balanceAfterTransaction",
+        "remarks",
+        "dateOfTransaction",
+        "dateModified",
+        "status",
+        "mis_options",
+        "clientTds",
+        "paidByItiliteOrClient",
+        "entity",
+        "created_at",
+        "updated_at",
+        "totalTransactionAmountInUserCurrency",
+        "userCurrency",
+        "userExchangeRate",
+        "paymentMode",
+        "vendor",
+        "ttr_sl_no",
+        "serviceFeeRR",
+        "inputTax",
+        "stayBazarCost",
+        "spicejetIndigoPLB",
+        "galSegmentFee",
+        "vistaraPLB",
+        "amexCashBack",
+        "kodoCashBack",
+        "pricelineHotelFlight",
+        "sbiCB",
+        "gseqnumber",
+        "balanceAfterTransactionV2",
+        "transaction_bbt_version",
+        "is_automated",
+        "id",
+        "merchant",
+        "payment_card_last4"
+      ],
+      "retrieval_score": 20
+    },
+    {
+      "datasource_id": 3,
+      "table": "package_option",
+      "columns": [
+        "id",
+        "package_request_id",
+        "savings",
+        "rewards",
+        "cost",
+        "is_budget",
+        "over_cost",
+        "policy_breach_data",
+        "created",
+        "updated"
+      ],
+      "retrieval_score": 15.3863
+    }
+  ],
+  "joins": [
+    {
+      "datasource_id": 3,
+      "left_table": "financials.lc_financial_report",
+      "right_table": "financials.lc_travel_details",
+      "condition": "lc_travel_details.seqNumber = lc_financial_report.seqNumber",
+      "cardinality": "one-to-one expected at transaction grain",
+      "risk": "Check duplicate seqNumber values before certifying transaction-level totals."
+    },
+    {
+      "datasource_id": 3,
+      "left_table": "financials.lc_financial_report",
+      "right_table": "booking_data",
+      "condition": "booking_data.booking_id = lc_financial_report.bookingId AND booking_data.client_id = lc_financial_report.companyId",
+      "cardinality": "many financial rows to one booking expected",
+      "risk": "Never join booking_data on trip_id; it causes fan-out. Measure financial row count and amount before and after the join."
+    },
+    {
+      "datasource_id": 3,
+      "left_table": "booking_data",
+      "right_table": "booking_accomodation",
+      "condition": "booking_accomodation.booking_id = booking_data.booking_id",
+      "cardinality": "one booking to one accommodation expected for hotel bookings",
+      "risk": "The production table name uses the spelling booking_accomodation. Check duplicates by booking_id."
+    }
+  ],
+  "golden_queries": [
+    {
+      "id": 5347,
+      "name": "Propel[US] - Top Hotels Contracted vs Non Contracted",
+      "datasource_id": 3,
+      "tables": [
+        "booking_accomodation",
+        "booking_data",
+        "contracted_properties",
+        "financial",
+        "financials.lc_financial_report",
+        "financials.lc_travel_details",
+        "fr",
+        "hotel_bookings"
+      ],
+      "params": [
+        "client_id",
+        "start_date",
+        "end_date"
+      ],
+      "retrieval_score": 65.135,
+      "sql": "/*\r\nHOTEL SPEND BY CITY — CONTRACTED vs NON-CONTRACTED COMPARISON (USD)\r\nFilters: client_id (Required), start_date, end_date (Optional)\r\n\r\nDATA SOURCE: Travel-Slave-DB-2\r\n  financials.lc_financial_report  — transaction amounts (fr)\r\n  financials.lc_travel_details    — city, hotel property name (td)\r\n  booking_data                    — client_contracted_code to identify contracted hotels (bd)\r\n\r\nPURPOSE:\r\n  Shows the potential savings opportunity by comparing:\r\n  - Spend at hotels WITH negotiated rates (contracted hotels)\r\n  - Spend at hotels WITHOUT negotiated rates (the savings opportunity)\r\n\r\nLOGIC:\r\n  1. Get all hotel spend from fr/td (transaction truth)\r\n  2. Check if the HOTEL PROPERTY has negotiated rates by looking up if ANY booking\r\n     at that property used client_contracted_code\r\n  3. Group by city and split: bookings at contracted hotels vs non-contracted hotels\r\n  4. Exclude cancellations and filter out country/state names\r\n\r\nCONTRACTED HOTEL = A hotel property where the client has EVER used a contracted rate code\r\nNON-CONTRACTED HOTEL = A hotel property where the client has NEVER used a contracted rate code\r\n\r\nOUTPUT: One row per city, sorted by total non-contracted spend (highest opportunity first)\r\n*/\r\n\r\nWITH\r\n\r\n-- List of hotel properties that have negotiated rates for this client\r\ncontracted_properties AS (\r\n    SELECT DISTINCT\r\n        ba.name AS property_name,\r\n        ba.address AS city\r\n    FROM booking_data bd\r\n    INNER JOIN booking_accomodation ba ON ba.booking_id = bd.booking_id\r\n    WHERE bd.client_id = {{ client_id }}\r\n      AND bd.is_accomodation = 1\r\n      AND bd.client_contracted_code IS NOT NULL\r\n      AND bd.client_contracted_code NOT IN ('N/A', 'NA', '')\r\n      AND ba.name IS NOT NULL\r\n      AND TRIM(ba.name) != ''\r\n),\r\n\r\n-- All hotel bookings from financial reports\r\nhotel_bookings AS (\r\n    SELECT\r\n        fr.bookingId,\r\n        td.city,\r\n        td.property,\r\n        fr.total_transaction_amount,\r\n        td.totalNights,\r\n        -- Flag: Is this a booking at a contracted hotel property?\r\n        CASE\r\n            WHEN cp.property_name IS NOT NULL THEN 1\r\n            ELSE 0\r\n        END AS is_contracted_property\r\n    FROM financials.lc_financial_report fr\r\n    JOIN financials.lc_travel_details td ON td.seqNumber = fr.seqNumber\r\n    LEFT JOIN contracted_properties cp\r\n        ON cp.property_name = td.property\r\n        AND cp.city = td.city\r\n    LEFT JOIN financials.lc_financial_report cancel_fr\r\n        ON cancel_fr.bookingId = fr.bookingId\r\n        AND cancel_fr.companyId = fr.companyId\r\n        AND cancel_fr.transactionType = 'Cancellation'\r\n    WHERE fr.companyId = {{ client_id }}\r\n      AND fr.mis_options = 'Hotel'\r\n      AND fr.transactionType = 'Booking'\r\n      AND fr.tripId != '-'\r\n      AND cancel_fr.bookingId IS NULL\r\n      AND DATE(fr.dateOfTransaction) >= COALESCE(DATE('{{ start_date }}'), DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 6 MONTH), '%Y-%m-01'))\r\n      AND DATE(fr.dateOfTransaction) <= COALESCE(DATE('{{ end_date }}'), CURDATE())\r\n      -- Exclude country/state names incorrectly stored as cities\r\n      AND td.city NOT IN ('United States', 'India', 'United Kingdom', 'UAE', 'Singapore', 'Canada', 'Australia', 'Florida', 'Texas', 'California', 'New York')\r\n      AND TRIM(td.city) != ''\r\n      AND td.city IS NOT NULL\r\n)\r\n\r\nSELECT\r\n    COALESCE(NULLIF(TRIM(city), ''), 'Unknown')                             AS \"City\",\r\n\r\n    -- Total bookings and spend for this city\r\n    COUNT(*)                                                                 AS \"Total Bookings\",\r\n    ROUND(SUM(total_transaction_amount), 2)                                 AS \"Total Spend (USD)\",\r\n\r\n    -- Bookings at contracted hotels and their spend\r\n    COUNT(CASE WHEN is_contracted_property = 1 THEN 1 END)                  AS \"Bookings at Contracted Hotels\",\r\n    ROUND(SUM(CASE WHEN is_contracted_property = 1 THEN total_transaction_amount ELSE 0 END), 2)\r\n                                                                             AS \"Spend at Contracted Hotels (USD)\",\r\n\r\n    -- Bookings at non-contracted hotels and their spend (THE OPPORTUNITY)\r\n    COUNT(CASE WHEN is_contracted_property = 0 THEN 1 END)                  AS \"Bookings at Non-Contracted Hotels\",\r\n    ROUND(SUM(CASE WHEN is_contracted_property = 0 THEN total_transaction_amount ELSE 0 END), 2)\r\n                                                                             AS \"Spend at Non-Contracted Hotels (USD)\",\r\n\r\n    -- Percentage metrics\r\n    ROUND(\r\n        SUM(CASE WHEN is_contracted_property = 0 THEN total_transaction_amount ELSE 0 END)\r\n        * 100.0\r\n        / NULLIF(SUM(total_transaction_amount), 0)\r\n    , 1)                                                                     AS \"Non-Contracted % of Total Spend\",\r\n\r\n    -- Average per night metrics\r\n    ROUND(\r\n        SUM(CASE WHEN is_contracted_property = 1 THEN total_transaction_amount ELSE 0 END)\r\n        / NULLIF(SUM(CASE WHEN is_contracted_property = 1 THEN totalNights ELSE 0 END), 0)\r\n    , 2)                                                                     AS \"Avg Rate per Night at Contracted Hotels (USD)\",\r\n\r\n    ROUND(\r\n        SUM(CASE WHEN is_contracted_property = 0 THEN total_transaction_amount ELSE 0 END)\r\n        / NULLIF(SUM(CASE WHEN is_contracted_property = 0 THEN totalNights ELSE 0 END), 0)\r\n    , 2)                                                                     AS \"Avg Rate per Night at Non-Contracted Hotels (USD)\",\r\n\r\n    -- Potential savings IF we could negotiate rates at non-contracted hotels to match contracted rates\r\n    CASE\r\n        WHEN SUM(CASE WHEN is_contracted_property = 1 THEN 1 END) > 0\r\n        THEN ROUND(\r\n            GREATEST(\r\n                (\r\n                    SUM(CASE WHEN is_contracted_property = 0 THEN total_transaction_amount ELSE 0 END)\r\n                    / NULLIF(SUM(CASE WHEN is_contracted_property = 0 THEN totalNights ELSE 0 END), 0)\r\n                    -\r\n                    SUM(CASE WHEN is_contracted_property = 1 THEN total_transaction_amount ELSE 0 END)\r\n                    / NULLIF(SUM(CASE WHEN is_contracted_property = 1 THEN totalNights ELSE 0 END), 0)\r\n                )\r\n                * SUM(CASE WHEN is_contracted_property = 0 THEN totalNights ELSE 0 END),\r\n                0\r\n            )\r\n        , 2)\r\n        ELSE NULL\r\n    END                                                                      AS \"Estimated Potential Savings (USD)\",\r\n\r\n    -- Room nights breakdown\r\n    COALESCE(SUM(totalNights), 0)                                           AS \"Total Room Nights\",\r\n    SUM(CASE WHEN is_contracted_property = 1 THEN totalNights ELSE 0 END)  AS \"Room Nights at Contracted Hotels\",\r\n    SUM(CASE WHEN is_contracted_property = 0 THEN totalNights ELSE 0 END)  AS \"Room Nights at Non-Contracted Hotels\"\r\n\r\nFROM hotel_bookings\r\n\r\nGROUP BY city\r\n\r\n-- Sort by highest non-contracted spend first (biggest opportunity)\r\nORDER BY SUM(CASE WHEN is_contracted_property = 0 THEN total_transaction_amount ELSE 0 END) DESC\r\n\r\nLIMIT 50;\r\n"
+    },
+    {
+      "id": 5294,
+      "name": "Top Hotel Brands by Spend",
+      "datasource_id": 4,
+      "tables": [
+        "booking_accomodation",
+        "booking_data",
+        "financials.lc_financial_report",
+        "financials.lc_travel_details",
+        "historical_contracted",
+        "hotel_chain_bookings",
+        "on",
+        "property"
+      ],
+      "params": [
+        "client_id",
+        "start_date",
+        "end_date"
+      ],
+      "retrieval_score": 42.7143,
+      "sql": "/*\nTOP HOTEL PROPERTIES BY SPEND ÔÇö CLIENT LEVEL (USD)\nUsed for: Identifying top hotel chains for contract negotiations\nFilters: client_id (Required), start_date, end_date (Optional)\n\nDATA SOURCE: Travel-Slave-DB-2\n  financials.lc_financial_report fr  ÔÇö booking-level transaction data\n  financials.lc_travel_details td    ÔÇö traveler-level leg data (for property name & nights)\n  booking_data bd                    ÔÇö to check if a negotiated rate was used\n  booking_accomodation ba            ÔÇö to check historical negotiated rate usage\n\nCANCELLATION EXCLUSION:\n  LEFT JOIN on lc_financial_report for Cancellation rows; keep only where no match.\n\nOUTPUT: One row per hotel chain, sorted by total spend descending (top 20)\n*/\n\nWITH hotel_chain_bookings AS (\n    SELECT\n        fr.bookingId,\n        fr.companyId,\n        fr.total_transaction_amount,\n        td.totalNights,\n        td.property,\n        bd.client_contracted_code,\n        -- Extract hotel chain from property name\n        CASE\n            WHEN td.property LIKE '%Marriott%'              THEN 'Marriott'\n            WHEN td.property LIKE '%Hilton%'                THEN 'Hilton'\n            WHEN td.property LIKE '%IHG%'\n                 OR td.property LIKE '%Holiday Inn%'\n                 OR td.property LIKE '%Crowne Plaza%'\n                 OR td.property LIKE '%InterContinental%'   THEN 'IHG (Holiday Inn)'\n            WHEN td.property LIKE '%Hyatt%'                 THEN 'Hyatt'\n            WHEN td.property LIKE '%Radisson%'              THEN 'Radisson'\n            WHEN td.property LIKE '%Wyndham%'\n                 OR td.property LIKE '%Days Inn%'\n                 OR td.property LIKE '%Super 8%'\n                 OR td.property LIKE '%Ramada%'             THEN 'Wyndham'\n            WHEN td.property LIKE '%Best Western%'          THEN 'Best Western'\n            WHEN td.property LIKE '%Choice%'\n                 OR td.property LIKE '%Comfort Inn%'\n                 OR td.property LIKE '%Quality Inn%'\n                 OR td.property LIKE '%Clarion%'            THEN 'Choice Hotels'\n            WHEN td.property LIKE '%Accor%'\n                 OR td.property LIKE '%Novotel%'\n                 OR td.property LIKE '%Ibis%'\n                 OR td.property LIKE '%Sofitel%'            THEN 'Accor'\n            WHEN td.property LIKE '%Four Seasons%'          THEN 'Four Seasons'\n            WHEN td.property LIKE '%Ritz%Carlton%'          THEN 'Ritz-Carlton'\n            WHEN td.property LIKE '%Omni%'                  THEN 'Omni Hotels'\n            WHEN td.property LIKE '%Renaissance%'           THEN 'Marriott'  -- Renaissance is Marriott\n            WHEN td.property LIKE '%Sheraton%'              THEN 'Marriott'  -- Sheraton is Marriott\n            WHEN td.property LIKE '%Westin%'                THEN 'Marriott'  -- Westin is Marriott\n            WHEN td.property LIKE '%Doubletree%'            THEN 'Hilton'    -- Doubletree is Hilton\n            WHEN td.property LIKE '%Embassy Suites%'        THEN 'Hilton'    -- Embassy Suites is Hilton\n            WHEN td.property LIKE '%Hampton%'               THEN 'Hilton'    -- Hampton is Hilton\n            WHEN td.property LIKE '%Homewood Suites%'       THEN 'Hilton'    -- Homewood Suites is Hilton\n            WHEN td.property LIKE '%Home2%'                 THEN 'Hilton'    -- Home2 is Hilton\n            WHEN td.property LIKE '%Tru By Hilton%'         THEN 'Hilton'\n            ELSE 'Independent/Other'\n        END AS hotel_chain,\n        -- Check if this specific booking used a contracted rate\n        CASE\n            WHEN bd.client_contracted_code IS NOT NULL\n                AND bd.client_contracted_code NOT IN ('N/A', 'NA', '')\n            THEN 1\n            ELSE 0\n        END AS has_contracted_this_booking\n    FROM financials.lc_financial_report fr\n    JOIN financials.lc_travel_details td ON td.seqNumber = fr.seqNumber\n    LEFT JOIN booking_data bd ON bd.booking_id = fr.bookingId AND bd.client_id = fr.companyId\n    LEFT JOIN financials.lc_financial_report cancel_fr\n        ON cancel_fr.bookingId = fr.bookingId\n        AND cancel_fr.companyId = fr.companyId\n        AND cancel_fr.transactiontype = 'Cancellation'\n    WHERE fr.companyId      = {{ client_id }}\n      AND fr.mis_options     = 'Hotel'\n      AND fr.transactiontype = 'Booking'\n      AND fr.tripId         != '-'\n      AND cancel_fr.bookingId IS NULL\n      AND fr.dateOfTransaction >= COALESCE('{{ start_date }}', DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 6 MONTH), '%Y-%m-01'))\n      AND fr.dateOfTransaction <= COALESCE('{{ end_date }}', CURDATE())\n      AND td.property IS NOT NULL\n      AND TRIM(td.property) != ''\n),\n\nhistorical_contracted AS (\n    SELECT DISTINCT\n        bd.client_id,\n        CASE\n            WHEN ba.name LIKE '%Marriott%' OR ba.name LIKE '%Renaissance%'\n                 OR ba.name LIKE '%Sheraton%' OR ba.name LIKE '%Westin%' THEN 'Marriott'\n            WHEN ba.name LIKE '%Hilton%' OR ba.name LIKE '%Doubletree%'\n                 OR ba.name LIKE '%Embassy Suites%' OR ba.name LIKE '%Hampton%'\n                 OR ba.name LIKE '%Homewood Suites%' OR ba.name LIKE '%Home2%'\n                 OR ba.name LIKE '%Tru By Hilton%' THEN 'Hilton'\n            WHEN ba.name LIKE '%IHG%' OR ba.name LIKE '%Holiday Inn%'\n                 OR ba.name LIKE '%Crowne Plaza%' OR ba.name LIKE '%InterContinental%' THEN 'IHG (Holiday Inn)'\n            WHEN ba.name LIKE '%Hyatt%' THEN 'Hyatt'\n            WHEN ba.name LIKE '%Radisson%' THEN 'Radisson'\n            WHEN ba.name LIKE '%Wyndham%' OR ba.name LIKE '%Days Inn%'\n                 OR ba.name LIKE '%Super 8%' OR ba.name LIKE '%Ramada%' THEN 'Wyndham'\n            WHEN ba.name LIKE '%Best Western%' THEN 'Best Western'\n            WHEN ba.name LIKE '%Choice%' OR ba.name LIKE '%Comfort Inn%'\n                 OR ba.name LIKE '%Quality Inn%' OR ba.name LIKE '%Clarion%' THEN 'Choice Hotels'\n            WHEN ba.name LIKE '%Accor%' OR ba.name LIKE '%Novotel%'\n                 OR ba.name LIKE '%Ibis%' OR ba.name LIKE '%Sofitel%' THEN 'Accor'\n            WHEN ba.name LIKE '%Four Seasons%' THEN 'Four Seasons'\n            WHEN ba.name LIKE '%Ritz%Carlton%' THEN 'Ritz-Carlton'\n            WHEN ba.name LIKE '%Omni%' THEN 'Omni Hotels'\n            ELSE 'Independent/Other'\n        END AS hotel_chain\n    FROM booking_data bd\n    INNER JOIN booking_accomodation ba ON ba.booking_id = bd.booking_id\n    WHERE bd.client_id = {{ client_id }}\n      AND bd.is_accomodation = 1\n      AND bd.client_contracted_code IS NOT NULL\n      AND bd.client_contracted_code NOT IN ('N/A', 'NA', '')\n      AND ba.name IS NOT NULL\n)\n\nSELECT\n    hcb.hotel_chain                                                                AS \"Hotel Chain\",\n    COUNT(*)                                                                       AS \"Total Bookings\",\n    COALESCE(SUM(hcb.totalNights), 0)                                             AS \"Total Nights\",\n    ROUND(COALESCE(SUM(hcb.total_transaction_amount), 0), 2)                      AS \"Total Spend (USD)\",\n    ROUND(COALESCE(\n        SUM(hcb.total_transaction_amount) / NULLIF(COUNT(*), 0)\n    , 0), 2)                                                                       AS \"Avg per Booking (USD)\",\n    ROUND(COALESCE(\n        SUM(hcb.total_transaction_amount) / NULLIF(SUM(hcb.totalNights), 0)\n    , 0), 2)                                                                       AS \"Avg per Night (USD)\",\n\n    CASE\n        WHEN hc.hotel_chain IS NOT NULL THEN 'YES'\n        ELSE 'NO'\n    END                                                                            AS \"Already Negotiated\",\n\n    SUM(hcb.has_contracted_this_booking)                                          AS \"Contracted Bookings (Period)\",\n    ROUND(SUM(hcb.has_contracted_this_booking) * 100.0 / NULLIF(COUNT(*), 0), 1) AS \"Contracted % (Period)\",\n    \n    -- NEW: Savings Column for Contract Negotiation\n    CASE \n        WHEN hc.hotel_chain IS NULL AND SUM(hcb.totalNights) >= 15 \n        THEN ROUND(SUM(hcb.total_transaction_amount) * 0.05, 2)\n        ELSE 0 \n    END                                                                            AS \"Potential Savings (USD)\"\n\nFROM hotel_chain_bookings hcb\nLEFT JOIN historical_contracted hc\n    ON hc.hotel_chain = hcb.hotel_chain\n    AND hc.client_id = hcb.companyId\n\nGROUP BY\n    hcb.hotel_chain,\n    CASE WHEN hc.hotel_chain IS NOT NULL THEN 'YES' ELSE 'NO' END\n\nORDER BY SUM(hcb.total_transaction_amount) DESC\n\nLIMIT 20;\n"
+    },
+    {
+      "id": 5362,
+      "name": "Propel[US] - Hotel Contract Negotiation Opportunity",
+      "datasource_id": 3,
+      "tables": [
+        "booking_data",
+        "contracted_chains",
+        "financials.lc_financial_report",
+        "financials.lc_travel_details",
+        "hotel_chain_bookings"
+      ],
+      "params": [
+        "client_id",
+        "start_date",
+        "end_date"
+      ],
+      "retrieval_score": 36.8488,
+      "sql": "/*\r\nVALUE QUERY 5: HOTEL CONTRACT NEGOTIATION OPPORTUNITY\r\nUses: hotel_property_concentration query logic (5294) to group by chains and exclude already contracted\r\nBusiness Logic: Hotels with 15+ nights qualify for negotiation (5% savings), EXCLUDING already contracted chains\r\n*/\r\n\r\nWITH hotel_chain_bookings AS (\r\n    SELECT\r\n        fr.companyId,\r\n        CASE\r\n            WHEN td.property LIKE '%Marriott%' OR td.property LIKE '%Renaissance%'\r\n                 OR td.property LIKE '%Sheraton%' OR td.property LIKE '%Westin%' THEN 'Marriott'\r\n            WHEN td.property LIKE '%Hilton%' OR td.property LIKE '%Doubletree%'\r\n                 OR td.property LIKE '%Embassy Suites%' OR td.property LIKE '%Hampton%'\r\n                 OR td.property LIKE '%Homewood Suites%' OR td.property LIKE '%Home2%'\r\n                 OR td.property LIKE '%Tru By Hilton%' THEN 'Hilton'\r\n            WHEN td.property LIKE '%IHG%' OR td.property LIKE '%Holiday Inn%'\r\n                 OR td.property LIKE '%Crowne Plaza%' OR td.property LIKE '%InterContinental%' THEN 'IHG (Holiday Inn)'\r\n            WHEN td.property LIKE '%Hyatt%' THEN 'Hyatt'\r\n            WHEN td.property LIKE '%Radisson%' THEN 'Radisson'\r\n            WHEN td.property LIKE '%Wyndham%' OR td.property LIKE '%Days Inn%'\r\n                 OR td.property LIKE '%Super 8%' OR td.property LIKE '%Ramada%' THEN 'Wyndham'\r\n            WHEN td.property LIKE '%Best Western%' THEN 'Best Western'\r\n            WHEN td.property LIKE '%Choice%' OR td.property LIKE '%Comfort Inn%'\r\n                 OR td.property LIKE '%Quality Inn%' OR td.property LIKE '%Clarion%' THEN 'Choice Hotels'\r\n            ELSE 'Independent/Other'\r\n        END AS hotel_chain,\r\n        td.totalNights,\r\n        fr.total_transaction_amount,\r\n        bd.client_contracted_code\r\n    FROM financials.lc_financial_report fr\r\n    JOIN financials.lc_travel_details td ON td.seqNumber = fr.seqNumber\r\n    LEFT JOIN booking_data bd ON bd.trip_id = fr.tripid\r\n    LEFT JOIN financials.lc_financial_report cancel_fr\r\n        ON cancel_fr.bookingId = fr.bookingId\r\n        AND cancel_fr.companyId = fr.companyId\r\n        AND cancel_fr.transactiontype = 'Cancellation'\r\n    WHERE fr.companyId = {{ client_id }}\r\n      AND fr.mis_options = 'Hotel'\r\n      AND fr.transactiontype = 'Booking'\r\n      AND fr.tripId != '-'\r\n      AND cancel_fr.bookingId IS NULL\r\n      AND DATE(fr.dateOfTransaction) >= COALESCE('{{ start_date }}', DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 6 MONTH), '%Y-%m-01'))\r\n      AND DATE(fr.dateOfTransaction) <= COALESCE('{{ end_date }}', CURDATE())\r\n),\r\n-- Check which chains already have contracts\r\ncontracted_chains AS (\r\n    SELECT DISTINCT hotel_chain\r\n    FROM hotel_chain_bookings\r\n    WHERE client_contracted_code IS NOT NULL\r\n      AND client_contracted_code NOT IN ('N/A', 'NA', '')\r\n)\r\nSELECT\r\n    hcb.hotel_chain AS \"Hotel Chain\",\r\n    COUNT(*) AS \"Total Bookings\",\r\n    SUM(hcb.totalNights) AS \"Total Nights\",\r\n    ROUND(SUM(ABS(hcb.total_transaction_amount)), 2) AS \"Total Spend (USD)\",\r\n    ROUND(SUM(ABS(hcb.total_transaction_amount)) * 0.05, 2) AS \"Potential Savings 5% (USD)\"\r\nFROM hotel_chain_bookings hcb\r\nLEFT JOIN contracted_chains cc ON cc.hotel_chain = hcb.hotel_chain\r\nWHERE cc.hotel_chain IS NULL  -- EXCLUDE already contracted chains\r\nGROUP BY hcb.hotel_chain\r\nHAVING SUM(hcb.totalNights) >= 15\r\nORDER BY \"Total Spend (USD)\" DESC;\r\n"
+    }
+  ]
+}

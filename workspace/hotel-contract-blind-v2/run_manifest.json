@@ -1,0 +1,66 @@
+{
+  "task": "hotel-contract-blind-v2",
+  "state": "validated_draft",
+  "request_sha256": "81b59054b34d7ce8c75d272e960b4bf12e90e612f18bbe06ecd5f4492e35f79a",
+  "excluded_query_ids": [5347, 5362, 5376],
+  "redash": {
+    "query_id": 5871,
+    "is_draft": true,
+    "published": false
+  },
+  "executions": [
+    {
+      "client_id": 1388,
+      "start_date": "2026-04-01",
+      "end_date": "2026-06-30",
+      "query_result_id": 11695064,
+      "row_count": 0,
+      "validation": "pass"
+    },
+    {
+      "client_id": 1689,
+      "start_date": "2026-04-01",
+      "end_date": "2026-06-30",
+      "query_result_id": 11695109,
+      "row_count": 31,
+      "validation": "pass_with_source_data_warnings"
+    },
+    {
+      "client_id": 1689,
+      "start_date": "2026-01-01",
+      "end_date": "2026-03-31",
+      "row_count": 34,
+      "validation": "pass_with_source_data_warnings"
+    },
+    {
+      "client_id": 1388,
+      "start_date": "2023-01-01",
+      "end_date": "2023-03-31",
+      "query_result_id": 11695091,
+      "row_count": 0,
+      "validation": "pass"
+    }
+  ],
+  "control_findings": [
+    "Query 5376 is not a valid numeric baseline because booking_data fan-out inflated booking BZI6 by 28x.",
+    "Generated query preserves generic source city values as warnings instead of inventing corrections."
+  ],
+  "publish_gate": "blocked_until_query_5376_ownership_decision_and_city_quality_policy",
+  "artifacts": [
+    "request.md",
+    "spec.json",
+    "context.json",
+    "query.sql",
+    "static_validation.json",
+    "result_1388_q2.csv",
+    "result_1689_q2.csv",
+    "result_1689_q2.csv.manifest.json",
+    "result_1689_q1.csv",
+    "result_1388_empty.csv",
+    "validation_1388_q2.json",
+    "validation_1689_q2.json",
+    "validation_1689_q1.json",
+    "validation_1388_empty.json",
+    "diagnostics.md"
+  ]
+}

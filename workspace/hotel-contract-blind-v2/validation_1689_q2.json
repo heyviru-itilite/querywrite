@@ -1,0 +1,39 @@
+{
+  "artifact": "C:\\Users\\Virendra.Santosh\\Desktop\\Propel\\data_analyst_agent\\workspace\\hotel-contract-blind-v2\\result_1689_q2.csv",
+  "sha256": "9edda12dbf638a8533207b7c9211bd74d3aafda200f6cfe00f7f7dac86514df3",
+  "row_count": 31,
+  "columns": [
+    "Recommended Property to Negotiate",
+    "City",
+    "Non-Contracted Bookings",
+    "Total Non-Contracted Nights",
+    "Total Non-Contracted Spend (USD)",
+    "Potential Savings (USD)"
+  ],
+  "checks": {
+    "required_columns": true,
+    "unique_city_property_grain": true,
+    "minimum_nights": true,
+    "positive_values": true,
+    "savings_formula": true
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "check": "generic_city_value",
+      "csv_row": 14,
+      "value": "United States"
+    },
+    {
+      "check": "generic_city_value",
+      "csv_row": 31,
+      "value": "United States"
+    },
+    {
+      "check": "generic_city_value",
+      "csv_row": 32,
+      "value": "Florida"
+    }
+  ],
+  "status": "pass"
+}

@@ -1,0 +1,16 @@
+{
+  "sql_path": "C:\\Users\\Virendra.Santosh\\Desktop\\Propel\\data_analyst_agent\\workspace\\all-cancelled-trips-today-final\\query.sql",
+  "sha256": "b618a7257198b0e520af875757071cfb863cf780c54b7b1c1679dde63f0b90f4",
+  "statement_type": "read_only",
+  "tables": [
+    "client",
+    "staff",
+    "trip"
+  ],
+  "ctes": [],
+  "parameters": [],
+  "unknown_tables_in_context": [
+    "staff"
+  ],
+  "status": "review"
+}

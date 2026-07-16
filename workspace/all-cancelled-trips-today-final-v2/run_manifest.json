@@ -1,0 +1,54 @@
+{
+  "task": "all-cancelled-trips-today-final-v2",
+  "state": "certified",
+  "metric_id": null,
+  "generation_mode": "context_synthesis",
+  "missing_scope_values": [
+    "client_id"
+  ],
+  "redash_query_id": 5875,
+  "redash_url": "https://analytics1.itilite.net/queries/5875",
+  "is_draft": true,
+  "parameters": {
+    "client_id": "None",
+    "start_date": "2026-07-16",
+    "end_date": "2026-07-17"
+  },
+  "query_sha256": "b618a7257198b0e520af875757071cfb863cf780c54b7b1c1679dde63f0b90f4",
+  "query_result_id": 11695440,
+  "csv": {
+    "path": "C:\\Users\\Virendra.Santosh\\Desktop\\Propel\\data_analyst_agent\\workspace\\all-cancelled-trips-today-final-v2\\result.csv",
+    "query_result_id": 11695440,
+    "row_count": 157,
+    "columns": [
+      "Trip ID",
+      "Client ID",
+      "Client Name",
+      "Traveler Staff ID",
+      "Traveler Name",
+      "Traveler Email",
+      "Journey Start Date",
+      "Journey End Date",
+      "Origin City",
+      "Destination City",
+      "Trip Actual Total",
+      "Cancelled/Updated At",
+      "Trip Status"
+    ],
+    "sha256": "02394272834ac544afb8e0232d338a244284013edf89582e9b3cad495a5cf811",
+    "manifest_path": "C:\\Users\\Virendra.Santosh\\Desktop\\Propel\\data_analyst_agent\\workspace\\all-cancelled-trips-today-final-v2\\result.csv.manifest.json"
+  },
+  "validation_status": "pass",
+  "artifacts": [
+    "request.md",
+    "spec.json",
+    "context.json",
+    "query.sql",
+    "static_validation.json",
+    "intent_validation.json",
+    "result.csv",
+    "result.csv.manifest.json",
+    "validation.json",
+    "run_manifest.json"
+  ]
+}
