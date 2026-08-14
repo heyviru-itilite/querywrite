@@ -67,3 +67,9 @@ events reduce cashback.
    queries' BETWEEN — keep consistent within one analysis.
 2. All amounts USD (US card program).
 3. Join cashback via `client_account_id`, not travel client_id, then map at the end.
+4. `itilite_transactions_recon` can have multiple rows for one transaction. Collapse
+   to one row per `transaction_id` before counting reconciliation metrics.
+5. Mastercard hotel-network rebates appear as Completed transactions whose
+   `merchant_details` text contains `RBT` case-insensitively. Live data through
+   2026-07-28 uses USD: credits have negative `posted_amount`, debit reversals have
+   positive `posted_amount`, and net positive savings is `-SUM(posted_amount)`.

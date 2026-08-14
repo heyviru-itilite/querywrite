@@ -134,3 +134,9 @@ Pre-aggregated hotel-cost metrics; used by hotel spend queries (5137).
    in (client 1689, end 2026-06-30: 23 bookings / $15,720.54 silently excluded).
    New queries should filter `>= start AND < end + INTERVAL 1 DAY`; expect exactly
    that end-day delta when cross-checking against 5137.
+9. Hotel contracted-rate usage must join `booking_data` to
+   `financials.lc_financial_report` through `booking_data.trip_id = fr.tripId`.
+   Their booking IDs are different namespaces (live example: `BZI` vs `BZI5106`);
+   joining `booking_id` makes contracted counts falsely zero. Require
+   `bd.is_accomodation = 1` and a nonblank `client_contracted_code` outside
+   `('N/A', 'NA')`.

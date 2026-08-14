@@ -1,7 +1,0 @@
-{
-  "status": "pass",
-  "errors": [],
-  "warnings": [],
-  "row_count": 1,
-  "validator": "generic_nonempty_result"
-}

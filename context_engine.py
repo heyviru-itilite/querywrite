@@ -58,6 +58,7 @@ class ContextEngine:
     def retrieve(self, prompt, max_metrics=3, max_queries=3, max_tables=6,
                  exclude_query_ids=(), include_sql=True):
         query_tokens = tokens(prompt)
+        expense_intent = any(token in {"expense", "payout", "payments"} for token in query_tokens)
         phrases = [(" ".join(query_tokens), 4.0)] if query_tokens else []
 
         metric_hits = []
@@ -121,13 +122,17 @@ class ContextEngine:
         primary_datasource = (int(selected_metrics[0]["datasource_id"])
                               if selected_metrics and selected_metrics[0].get("datasource_id") else None)
         for ds_id, schema_payload in self.schemas.items():
-            if primary_datasource is not None and ds_id != primary_datasource:
+            if primary_datasource is not None and ds_id != primary_datasource and not expense_intent:
                 continue
             for table in schema_payload.get("schema", []):
                 table_name = table["table"]
                 columns = table.get("columns", [])
                 document = f"{table_name} {' '.join(columns)}"
                 score = _score(query_tokens, document)
+                if expense_intent and table_name == "ach_payouts":
+                    score += 100
+                elif expense_intent and table_name in {"ach_company", "payout_config", "payout_upload_record", "payout_upload_transaction"}:
+                    score += 40
                 cancellation_intent = ("cancelled" in query_tokens or "canceled" in query_tokens) and "trips" in query_tokens
                 if cancellation_intent and table_name == "trip":
                     score += 100
