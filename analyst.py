@@ -185,6 +185,7 @@ def ask(prompt, task_name=None, publish=False):
     initialized = init_task(prompt, task_name)
     task_dir = Path(initialized["task_dir"])
     spec = initialized["spec"]
+    prompt_lower = prompt.lower()
     if spec["status"] != "ready_for_probes":
         # Unresolved assumptions are acceptable for the general synthesizer; they
         # are recorded in the manifest and never silently treated as facts.
@@ -199,6 +200,11 @@ def ask(prompt, task_name=None, publish=False):
     missing = [key for key, value in required.items() if value in (None, "")]
     metric = initialized["spec"]["metric_id"]
     context = json.loads((task_dir / "context.json").read_text(encoding="utf-8-sig"))
+    if re.search(r"\bexpense\b|\bpayout\b|\bpayments\b", prompt_lower):
+        expense_tables = [item for item in context.get("tables", []) if item.get("datasource_id") == 7]
+        if expense_tables:
+            spec["datasource_id"] = 7
+            write_json(task_dir / "spec.json", spec)
     if not spec.get("datasource_id") and context.get("tables"):
         spec["datasource_id"] = context["tables"][0].get("datasource_id")
         write_json(task_dir / "spec.json", spec)

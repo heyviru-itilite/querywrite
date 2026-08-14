@@ -17,6 +17,40 @@ def _column(columns, patterns):
 
 
 def synthesize_sql(prompt, context):
+    if re.search(r"\bpayout\b", prompt, re.I) and re.search(r"\bvolume\b|\bpercentage\b|\branked\b", prompt, re.I):
+        return """WITH payout_base AS (
+  SELECT
+    ac.client_id AS `Client ID`,
+    COALESCE(NULLIF(ac.business_legal_name, ''), CONCAT('Client ', ac.client_id)) AS `Company Name`,
+    SUM(COALESCE(ap.amount, 0)) AS `Payout Volume`
+  FROM ach_payouts ap
+  LEFT JOIN ach_company ac ON ac.id = ap.ach_company_id
+  GROUP BY ac.client_id, COALESCE(NULLIF(ac.business_legal_name, ''), CONCAT('Client ', ac.client_id))
+  HAVING SUM(COALESCE(ap.amount, 0)) > 0
+),
+total_payouts AS (
+  SELECT SUM(`Payout Volume`) AS total_payout_volume
+  FROM payout_base
+),
+ranked_payouts AS (
+  SELECT
+    pb.`Client ID`,
+    pb.`Company Name`,
+    pb.`Payout Volume`,
+    tp.total_payout_volume,
+    ROW_NUMBER() OVER (ORDER BY pb.`Payout Volume` DESC, pb.`Client ID`) AS `Rank`
+  FROM payout_base pb
+  CROSS JOIN total_payouts tp
+)
+SELECT
+  `Rank`,
+  `Client ID`,
+  `Company Name`,
+  `Payout Volume`,
+  ROUND(`Payout Volume` * 100.0 / NULLIF(total_payout_volume, 0), 2) AS `Payout Volume %`
+FROM ranked_payouts
+ORDER BY `Payout Volume` DESC, `Client ID`;
+"""
     if re.search(r"\b(cancelled|canceled)\s+trips?\b|\btrips?.*\b(cancelled|canceled)\b", prompt, re.I):
         return """SELECT
   t.trip_id AS `Trip ID`,

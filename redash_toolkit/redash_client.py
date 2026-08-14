@@ -5,7 +5,7 @@ Credentials come from .redash_config / query_config.py conventions (hardcoded
 here to match the rest of the repo — same tech-debt caveat).
 
 Library usage:
-    from data_analyst_agent.redash_toolkit.redash_client import Redash
+    from redash_toolkit.redash_client import Redash
     r = Redash()
     r.schema(4, filter="lc_financial")     # tables + columns for a data source
     r.run_adhoc(4, "SELECT 1")             # ad-hoc SQL -> rows
@@ -14,17 +14,17 @@ Library usage:
     r.update_query(q["id"], sql=new_sql)
 
 CLI usage (run from repo root):
-    python data_analyst_agent/redash_toolkit/redash_client.py datasources
-    python data_analyst_agent/redash_toolkit/redash_client.py schema 4 --filter financial
-    python data_analyst_agent/redash_toolkit/redash_client.py query-get 5138
-    python data_analyst_agent/redash_toolkit/redash_client.py catalog --search "Propel"
-    python data_analyst_agent/redash_toolkit/redash_client.py run-adhoc 4 --sql "SELECT NOW()"
-    python data_analyst_agent/redash_toolkit/redash_client.py run-adhoc 4 --sql-file q.sql --max-rows 20
-    python data_analyst_agent/redash_toolkit/redash_client.py run-query 5138 --param client_id=1388 \
+    python redash_toolkit/redash_client.py datasources
+    python redash_toolkit/redash_client.py schema 4 --filter financial
+    python redash_toolkit/redash_client.py query-get 5138
+    python redash_toolkit/redash_client.py catalog --search "Propel"
+    python redash_toolkit/redash_client.py run-adhoc 4 --sql "SELECT NOW()"
+    python redash_toolkit/redash_client.py run-adhoc 4 --sql-file q.sql --max-rows 20
+    python redash_toolkit/redash_client.py run-query 5138 --param client_id=1388 \
         --param "date_range.start=2026-04-01" --param "date_range.end=2026-06-30"
-    python data_analyst_agent/redash_toolkit/redash_client.py query-create --name "Propel[US] - X" \
+    python redash_toolkit/redash_client.py query-create --name "Propel[US] - X" \
         --ds 4 --sql-file q.sql --description "..."
-    python data_analyst_agent/redash_toolkit/redash_client.py query-update 5600 --sql-file q.sql
+    python redash_toolkit/redash_client.py query-update 5600 --sql-file q.sql
 """
 
 import argparse
@@ -39,7 +39,7 @@ from pathlib import Path
 
 import requests
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REDASH_URL = "https://analytics1.itilite.net"
 
 

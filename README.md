@@ -1,11 +1,10 @@
 # Data Analyst Agent
 
-Self-contained home for the Redash query-building agent. The agent definition lives at
-`.claude/agents/data-analyst.md` (Claude Code discovers it there); everything it uses
-lives here.
+Self-contained Redash query-building agent with constrained SQL synthesis,
+read-only validation, result verification, and explicit draft publishing.
 
 ```
-data_analyst_agent/
+querywrite/
 ├── db_context/          # curated DB knowledge base (start at db_context/README.md)
 │   └── _raw/            # refreshable ground truth: schemas + verified-query SQL
 ├── redash_toolkit/
@@ -22,7 +21,7 @@ data_analyst_agent/
 an unpublished Redash query, exact-result CSV, validation, and manifests:
 
 ```powershell
-& 'C:\tmp\qbr-python\runtime\python.exe' data_analyst_agent/analyst.py ask `
+python analyst.py ask `
   --task weekly-self-serve-changes-sbt `
   --prompt "For client 1388 from 2026-04-01 to 2026-06-30, generate a weekly trend for self serve changes SBT. Produce SQL and CSV."
 ```
@@ -39,7 +38,7 @@ explicitly want a passing draft published.
 The framework now creates a compact, persisted task before SQL generation:
 
 ```powershell
-& 'C:\tmp\qbr-python\runtime\python.exe' data_analyst_agent/analyst.py init `
+python analyst.py init `
   --task my-query `
   --prompt "For client 1388 ..."
 ```
@@ -51,9 +50,9 @@ tables, join rules, and golden queries rather than loading the full schema/catal
 Validate generated SQL before any execution:
 
 ```powershell
-& 'C:\tmp\qbr-python\runtime\python.exe' data_analyst_agent/analyst.py validate-sql `
-  --sql-file data_analyst_agent/workspace/<task>/query.sql `
-  --context data_analyst_agent/workspace/<task>/context.json
+python analyst.py validate-sql `
+  --sql-file workspace/<task>/query.sql `
+  --context workspace/<task>/context.json
 ```
 
 Redash query creation is draft-by-default. Publishing is always explicit. Executed
@@ -63,7 +62,7 @@ manifest containing the immutable Redash result id and SHA-256 hash.
 Hotel-contract result artifacts can be checked deterministically with:
 
 ```powershell
-& 'C:\tmp\qbr-python\runtime\python.exe' data_analyst_agent/validation_engine.py `
+python validation_engine.py `
   hotel-contract --csv result.csv --output validation.json
 ```
 
@@ -87,14 +86,27 @@ questions instead of guessing.
 
 ## Maintenance
 
-- Schemas or verified queries changed? `python data_analyst_agent/redash_toolkit/refresh_context.py`
+- Schemas or verified queries changed? `python redash_toolkit/refresh_context.py`
   then fold anything important into the curated MDs.
 - New verified pipeline query? It's picked up automatically from `query_config.py`
   on refresh; add caveats to `db_context/verified-queries.md`.
 - The agent appends new learnings (enums, join gotchas) to `db_context/*.md` as it
   works — review those diffs occasionally.
 
-## Credentials
+## Setup
 
-Redash URL + API key are read from the same hardcoded constants the rest of the repo
-uses (`redash_client.py`, matching `query_config.py` / `.redash_config`).
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .redash_config
+```
+
+Set `REDASH_API_KEY` in the environment or the ignored `.redash_config` file.
+Never commit credentials or generated `workspace/` contents.
+
+Run the tests with:
+
+```powershell
+python -m unittest discover -s tests -v
+```
